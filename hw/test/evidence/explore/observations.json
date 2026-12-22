@@ -1,0 +1,242 @@
+[
+  {
+    "probe": "login-page",
+    "text": "title=\"SiteGate\" testids=login-username,login-password,login-submit,build-stamp password input type=password"
+  },
+  {
+    "probe": "login-page",
+    "text": "build-stamp=\"hw-40a-jfk4by · mock · nogit · 2026-12-22T08:54:05.167Z\""
+  },
+  {
+    "probe": "matrix-staff1",
+    "text": "landing after login: /submit; nav=\"SiteGate ส่งงาน ผลตรวจ staff1 (staff · U1) ออกจากระบบ\""
+  },
+  {
+    "probe": "matrix-staff1",
+    "text": "/=>200@/submit  /login=>200@/login  /submit=>200@/submit  /results=>200@/results  /report=>200@/login  /telemetry=>200@/login  /nope=>404@/nope"
+  },
+  {
+    "probe": "matrix-staff2",
+    "text": "landing after login: /submit; nav=\"SiteGate ส่งงาน ผลตรวจ staff2 (staff · U2) ออกจากระบบ\""
+  },
+  {
+    "probe": "matrix-staff2",
+    "text": "/=>200@/submit  /login=>200@/login  /submit=>200@/submit  /results=>200@/results  /report=>200@/login  /telemetry=>200@/login  /nope=>404@/nope"
+  },
+  {
+    "probe": "matrix-reviewer1",
+    "text": "landing after login: /results; nav=\"SiteGate ผลตรวจ รายงาน reviewer1 (reviewer) ออกจากระบบ\""
+  },
+  {
+    "probe": "matrix-reviewer1",
+    "text": "/=>200@/results  /login=>200@/login  /submit=>200@/login  /results=>200@/results  /report=>200@/report  /telemetry=>200@/login  /nope=>404@/nope"
+  },
+  {
+    "probe": "matrix-admin1",
+    "text": "landing after login: /telemetry; nav=\"SiteGate สถานะระบบ admin1 (admin) ออกจากระบบ\""
+  },
+  {
+    "probe": "matrix-admin1",
+    "text": "/=>200@/telemetry  /login=>200@/login  /submit=>200@/login  /results=>200@/login  /report=>200@/login  /telemetry=>200@/telemetry  /nope=>404@/nope"
+  },
+  {
+    "probe": "matrix-null",
+    "text": "/=>200@/login  /login=>200@/login  /submit=>200@/login  /results=>200@/login  /report=>200@/login  /telemetry=>200@/login  /nope=>404@/nope"
+  },
+  {
+    "probe": "api-matrix-staff1",
+    "text": "/api/results=200  /api/report=403  /api/report/csv=403  /api/telemetry=403  /api/health=200"
+  },
+  {
+    "probe": "api-matrix-reviewer1",
+    "text": "/api/results=200  /api/report=200  /api/report/csv=200  /api/telemetry=403  /api/health=200"
+  },
+  {
+    "probe": "api-matrix-admin1",
+    "text": "/api/results=403  /api/report=403  /api/report/csv=403  /api/telemetry=200  /api/health=200"
+  },
+  {
+    "probe": "api-matrix-null",
+    "text": "/api/results=401  /api/report=401  /api/report/csv=401  /api/telemetry=401  /api/health=200"
+  },
+  {
+    "probe": "login-variants",
+    "text": "user=\"staff1\" pw=\"wrong\" -> error \"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\""
+  },
+  {
+    "probe": "login-variants",
+    "text": "user=\"nobody\" pw=\"Hw-test-pass\" -> error \"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\""
+  },
+  {
+    "probe": "login-variants",
+    "text": "user=\"\" pw=\"\" -> error \"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\""
+  },
+  {
+    "probe": "login-variants",
+    "text": "user=\" staff1 \" pw=\"Hw-test-pass\" -> error \"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\""
+  },
+  {
+    "probe": "login-variants",
+    "text": "user=\"STAFF1\" pw=\"Hw-test-pass\" -> error \"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\""
+  },
+  {
+    "probe": "login-variants",
+    "text": "user=\"staff1\" pw=\"hw-test-pass\" -> error \"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\""
+  },
+  {
+    "probe": "login-variants",
+    "text": "user=\"' OR 1=1 --\" pw=\"x\" -> error \"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง\""
+  },
+  {
+    "probe": "submit",
+    "text": "no file chosen -> ERROR \"ต้องเลือกไฟล์อย่างน้อย 1 ไฟล์\""
+  },
+  {
+    "probe": "submit",
+    "text": "31 files -> ERROR \"ชุดละไม่เกิน 30 ไฟล์ (ส่งมา 31)\""
+  },
+  {
+    "probe": "submit",
+    "text": "gif -> ERROR \"ไฟล์ a.gif ต้องเป็นภาพ JPG หรือ PNG ที่เปิดได้จริง\""
+  },
+  {
+    "probe": "submit",
+    "text": "5MiB+1 -> ERROR \"ไฟล์ big.jpg ใหญ่เกิน 5 MB\""
+  },
+  {
+    "probe": "submit",
+    "text": "urgent 6 -> ERROR \"ชุดด่วนมีได้ไม่เกิน 5 ไฟล์ (ส่งมา 6)\""
+  },
+  {
+    "probe": "submit",
+    "text": ".txt with jpeg bytes -> ERROR \"ไฟล์ notes.txt ต้องเป็นภาพ JPG หรือ PNG ที่เปิดได้จริง\""
+  },
+  {
+    "probe": "submit",
+    "text": "upper-case .JPG -> OK \"รับแล้ว 1 รายการ · ดูผลตรวจ\""
+  },
+  {
+    "probe": "submit",
+    "text": "Thai name -> OK \"รับแล้ว 1 รายการ · ดูผลตรวจ\""
+  },
+  {
+    "probe": "submit",
+    "text": "HTML in file name -> OK \"รับแล้ว 1 รายการ · ดูผลตรวจ\""
+  },
+  {
+    "probe": "submit",
+    "text": "200-char file name -> OK \"รับแล้ว 1 รายการ · ดูผลตรวจ\""
+  },
+  {
+    "probe": "submit",
+    "text": "same name twice in one batch -> OK \"รับแล้ว 2 รายการ · ดูผลตรวจ\""
+  },
+  {
+    "probe": "submit",
+    "text": "rows stored after those attempts (6): dup_p5_nh0_nm1_nv0.jpg|OK|u=false|seq=6|att=1 ;; dup_p5_nh0_nm1_nv0.jpg|OK|u=false|seq=5|att=1 ;; p4_nh0_nm0_nv0_xxxxxxxxxxxxxxxxxxxxxxxxx|OK|u=false|seq=4|att=1 ;; p1_nh0_nm0_nv0_<img src=x onerror=alert(|OK|u=false|seq=3|att=1 ;; p2_nh0_nm0_nv0_ไทย.jpg|OK|u=false|seq=2|att=1 ;; p5_nh1_nm0_nv0_UP.JPG|ALERT|u=false|seq=1|att=1"
+  },
+  {
+    "probe": "submit",
+    "text": "html in file name rendered as element on /results: false"
+  },
+  {
+    "probe": "double-click",
+    "text": "rows after double-clicking send once with 1 file: 1"
+  },
+  {
+    "probe": "flow",
+    "text": "batch of 5 posted -> HTTP 201 {\"ok\":true,\"batch_id\":\"8faca879-8fa0-4f7c-bf2c-7679e055e0da\",\"size\":5,\"urgent\":false,\"item_ids\":[\"e9c7d995-e5f9-4ea6-a4c3-70ad68401eb5\",\"a33c712b-6a3f-4c70-b23e-463c8e6ce132\",\"4003cdc1-bfea-4813-b6ed-24333fc8ca90\",\"a9bb9d90-57c2-4e82-8a0a-27f7d78eae88\",\"7c73c09e-e33b-4021-a539-2bdf27018be8\"]}"
+  },
+  {
+    "probe": "flow",
+    "text": "rows after 8 s: p5_nh0_nm0_nv0_e.jpg:OK:att1 ; p5_nh1_nm0_nv0_poison_d.:ERROR:att3 ; p0_nh0_nm0_nv0_c.jpg:INVALID:att1 ; p5_nh0_nm1_nv0_b.jpg:WARN:att1 ; p5_nh1_nm0_nv0_a.jpg:ALERT:att1"
+  },
+  {
+    "probe": "flow",
+    "text": "5 items final after 8.7 s (incl. poison with 3 attempts)"
+  },
+  {
+    "probe": "flow",
+    "text": "override-open buttons on /results: 4 (rows=5, one is ERROR)"
+  },
+  {
+    "probe": "flow",
+    "text": "dialog default status=\"ALERT\" options=OK/WARN/ALERT/INVALID"
+  },
+  {
+    "probe": "flow",
+    "text": "submit with empty reason -> \"เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร (ไม่นับช่องว่างหัวท้าย)\""
+  },
+  {
+    "probe": "flow",
+    "text": "override to the SAME status (ALERT) with 5000-char reason -> dialog closed; error=none"
+  },
+  {
+    "probe": "flow",
+    "text": "rows: p5_nh0_nm0_nv0_e.jpg:OK/OK ; p5_nh1_nm0_nv0_poison_:ERROR/ERROR ; p0_nh0_nm0_nv0_c.jpg:INVALID/INVALID ; p5_nh0_nm1_nv0_b.jpg:WARN/WARN ; p5_nh1_nm0_nv0_a.jpg:ALERT/ALERT"
+  },
+  {
+    "probe": "flow",
+    "text": "report-date default=2026-12-22 (today Bangkok=2026-12-22); rows=2"
+  },
+  {
+    "probe": "flow",
+    "text": "report-row attrs: unit=U1 ok-rate=33.3 alert=red total=5 n-ok=1 n-warn=1 n-alert=1 n-invalid=1 n-error=1 || unit=U2 ok-rate=NA alert=none total=0 n-ok=0 n-warn=0 n-alert=0 n-invalid=0 n-error=0"
+  },
+  {
+    "probe": "flow",
+    "text": "report for 2020-01-01: U1 total=0 rate=NA alert=none || U2 total=0 rate=NA alert=none"
+  },
+  {
+    "probe": "flow",
+    "text": "CSV as staff1 -> 403; as reviewer1 body: \"date,unit,total,ok,warn,alert,invalid,error,ok_rate\\n2026-12-22,U1,5,1,1,1,1,1,33.3\\n2026-12-22,U2,0,0,0,0,0,0,NA\\n\""
+  },
+  {
+    "probe": "flow",
+    "text": "GET /api/report?date=not-a-date -> 400"
+  },
+  {
+    "probe": "flow",
+    "text": "telemetry pending=\"0\" upstream rows: 172.19.0.2:8000 down count=5 || 172.19.0.4:8000 down count=2"
+  },
+  {
+    "probe": "logout-back",
+    "text": "after logout + browser Back: url=/login; rows visible=0"
+  },
+  {
+    "probe": "logout-back",
+    "text": "GET /api/results after logout -> 401"
+  },
+  {
+    "probe": "odd-api",
+    "text": "GET /api/test/reset -> 405"
+  },
+  {
+    "probe": "odd-api",
+    "text": "POST /api/test/dispatcher bad body -> 400"
+  },
+  {
+    "probe": "odd-api",
+    "text": "POST /api/auth/login non-JSON body -> 401"
+  },
+  {
+    "probe": "odd-api",
+    "text": "POST /api/batches without files field -> 400"
+  },
+  {
+    "probe": "odd-api",
+    "text": "POST /api/batches urgent=\"yes\" -> 201 {\"ok\":true,\"batch_id\":\"bc5fe424-e3b2-4c01-9cd1-d6d17aaa76a3\",\"size\":1,\"urgent\":t"
+  },
+  {
+    "probe": "odd-api",
+    "text": "POST /api/batches without urgent field -> 201 {\"ok\":true,\"batch_id\":\"10528678-18e3-418e-83a8-52a61ce42e40\",\"size\":1,\"urgent\":f"
+  },
+  {
+    "probe": "odd-api",
+    "text": "POST override on unknown id -> 403"
+  },
+  {
+    "probe": "odd-api",
+    "text": "response headers on /api/health: vary,content-type,date,connection,keep-alive,transfer-encoding"
+  }
+]

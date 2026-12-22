@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Live Training Dashboard</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0d1117;color:#d6dde6;font:13px/1.35 ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
+#bar{height:30px;display:flex;align-items:center;gap:18px;padding:0 10px;background:#161b22;border-bottom:1px solid #2b3340;white-space:nowrap}
+#bar b{color:#fff}
+#phase{padding:1px 10px;border-radius:4px;font-weight:700;background:#444;color:#fff}
+#phase.train{background:#c2410c}#phase.eval{background:#1d4ed8}#phase.setup{background:#6b7280}#phase.teardown{background:#7e22ce}#phase.serve,#phase.load,#phase.failover{background:#047857}
+#clock{margin-left:auto;color:#7cfc8a;font-weight:700;font-size:15px}
+#grid{display:grid;grid-template-columns:700px 580px;grid-template-rows:345px 345px;height:690px}
+.p{border:1px solid #2b3340;margin:0;padding:6px 8px;overflow:hidden;position:relative}
+.p h2{margin:0 0 4px;font-size:12px;color:#8fa1b8;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+#vastbox{position:absolute;left:8px;right:8px;top:26px;bottom:6px;display:flex;align-items:center;justify-content:center;background:#05080c}
+#vastbox img{max-width:100%;max-height:100%;display:block}
+#vastmsg{position:absolute;left:0;right:0;text-align:center;color:#f59e0b;font-size:16px}
+#vastinfo{position:absolute;right:10px;top:6px;font-size:11px;color:#8fa1b8}
+.gpu{margin:2px 0 8px}.gpu .t{display:flex;justify-content:space-between;color:#fff}
+.bar{height:14px;background:#1f2733;border-radius:3px;margin:3px 0;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#22c55e}.bar.m i{background:#38bdf8}.bar span{position:absolute;left:6px;top:-1px;font-size:11px;color:#fff;z-index:1}
+.dim{color:#8fa1b8}.err{color:#f87171}.ok{color:#4ade80}
+canvas{width:100%;display:block}
+.ev{margin-bottom:10px}.ev .t{color:#fff;display:flex;justify-content:space-between}
+.ev .bar{height:18px}.ev .bar i{background:#6366f1}
+table{border-collapse:collapse}td{padding:0 10px 0 0}
+</style></head><body>
+<div id="bar"><b id="title">…</b><span>tag <b id="tag"></b></span><span>nonce <b id="nonce"></b></span><span>commit <b id="sha">-</b></span><span>phase <span id="phase">-</span></span><span id="age" class="dim"></span><span id="clock">--</span></div>
+<div id="grid">
+ <div class="p"><h2>Vast.ai · Instances (blurred)</h2><span id="vastinfo"></span><div id="vastbox"><div id="vastmsg">no vast state</div><img id="vast" alt=""></div></div>
+ <div class="p"><h2>nvidia-smi · GPU 0/1 <span id="gsrc" class="dim"></span></h2><div id="gpus"></div></div>
+ <div class="p"><h2>Training · train loss / val loss / <span id="mlabel">val metric</span></h2><canvas id="chart" width="684" height="300"></canvas></div>
+ <div class="p"><h2>Eval progress</h2><div id="eval"></div></div>
+</div>
+<script>
+const $=(i)=>document.getElementById(i);let S=null,lastOk=0;
+const fmt=(v,d=4)=>v==null?'-':Number(v).toFixed(d);
+function tickClock(){const d=new Date();$('clock').textContent=d.toISOString().replace('T',' ').slice(0,19)+' UTC';}
+setInterval(tickClock,200);tickClock();
+function bar(cls,pct,label){pct=Math.max(0,Math.min(100,pct||0));return `<div class="bar ${cls}"><i style="width:${pct}%"></i><span>${label}</span></div>`}
+function renderGpus(d){
+  if(!d){$('gpus').innerHTML='<div class="err">no data from rented machine</div>';return}
+  $('gsrc').textContent=d.gpu_source&&d.gpu_source!=='nvidia-smi'?'['+d.gpu_source+']':'';
+  if(!d.gpus.length){$('gpus').innerHTML='<div class="err">'+(d.gpu_error||'no GPU')+'</div>';return}
+  $('gpus').innerHTML=d.gpus.map(g=>`<div class="gpu"><div class="t"><span>GPU ${g.index} · ${g.name}</span><span>${fmt(g.temp,0)}°C · ${fmt(g.power,0)} W</span></div>`+
+    bar('u',g.util,`util ${fmt(g.util,0)}%`)+bar('m',100*g.mem_used/(g.mem_total||1),`mem ${fmt(g.mem_used,0)} / ${fmt(g.mem_total,0)} MiB`)+`</div>`).join('')+
+    `<div class="dim">sampled ${d.ts_utc.slice(11,19)} UTC · frames on rented machine: ${d.frames}</div>`;
+}
+function renderEval(S){
+  const d=S.data,tot=S.cfg.eval_total;if(!d){$('eval').innerHTML='<div class="err">no data</div>';return}
+  $('eval').innerHTML=['baseline','trained'].map(k=>{const e=d.eval[k];const name=k==='baseline'?'baseline_predictions.jsonl':'predictions.jsonl';
+    const ups=Object.entries(e.upstreams).sort().map(([u,c])=>`<tr><td class="dim">${u}</td><td>${c}</td></tr>`).join('')||'<tr><td class="dim">(no upstream yet)</td></tr>';
+    return `<div class="ev"><div class="t"><span>${name}</span><span>${e.answered} / ${tot} · errors <b class="${e.errors?'err':'ok'}">${e.errors}</b></span></div>`+
+      bar('e',100*e.answered/tot,`${(100*e.answered/tot).toFixed(0)}%`)+`<table>${ups}</table></div>`}).join('');
+}
+function drawChart(S){
+  const c=$('chart'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+  const d=S.data;if(!d||!d.train.points.length){x.fillStyle='#8fa1b8';x.font='14px monospace';x.fillText('waiting for train-log.csv …',20,40);return}
+  const tp=d.train.points.map(p=>[p[0],p[2]]),vv=d.train.val.filter(v=>v[0]!=null);
+  const maxS=Math.max(...tp.map(p=>p[0]),...vv.map(v=>v[0]),1);
+  const losses=[...tp.map(p=>p[1]),...vv.map(v=>v[2]).filter(v=>v!=null)];const maxL=Math.max(...losses,1e-6)*1.05,minL=0;
+  const mets=vv.map(v=>v[3]).filter(v=>v!=null);const maxM=Math.max(...mets,0.0001)*1.1;
+  const L=44,R=48,T=18,B=22,pw=W-L-R,ph=H-T-B;
+  const X=s=>L+pw*s/maxS,Yl=v=>T+ph*(1-(v-minL)/(maxL-minL)),Ym=v=>T+ph*(1-v/maxM);
+  x.strokeStyle='#2b3340';x.fillStyle='#8fa1b8';x.font='11px monospace';x.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=T+ph*i/4;x.beginPath();x.moveTo(L,y);x.lineTo(L+pw,y);x.stroke();x.textAlign='right';x.fillText((maxL*(1-i/4)).toFixed(2),L-4,y+4);x.textAlign='left';x.fillText((maxM*(1-i/4)).toFixed(2),L+pw+4,y+4)}
+  x.textAlign='center';for(let i=0;i<=4;i++){x.fillText(Math.round(maxS*i/4),L+pw*i/4,H-6)}x.textAlign='left';
+  x.strokeStyle='#f97316';x.lineWidth=1.6;x.beginPath();tp.forEach((p,i)=>i?x.lineTo(X(p[0]),Yl(p[1])):x.moveTo(X(p[0]),Yl(p[1])));x.stroke();
+  const vl=vv.filter(v=>v[2]!=null);x.strokeStyle='#38bdf8';x.fillStyle='#38bdf8';x.beginPath();vl.forEach((v,i)=>i?x.lineTo(X(v[0]),Yl(v[2])):x.moveTo(X(v[0]),Yl(v[2])));x.stroke();vl.forEach(v=>{x.beginPath();x.arc(X(v[0]),Yl(v[2]),3,0,7);x.fill()});
+  const vm=vv.filter(v=>v[3]!=null);x.strokeStyle='#4ade80';x.fillStyle='#4ade80';x.beginPath();vm.forEach((v,i)=>i?x.lineTo(X(v[0]),Ym(v[3])):x.moveTo(X(v[0]),Ym(v[3])));x.stroke();vm.forEach(v=>{x.beginPath();x.arc(X(v[0]),Ym(v[3]),3,0,7);x.fill()});
+  const lv=vv[vv.length-1];x.font='12px monospace';
+  x.fillStyle='#f97316';x.fillText(`train loss ${fmt(d.train.last_loss)}`,L+4,12);
+  x.fillStyle='#38bdf8';x.fillText(`val loss ${lv?fmt(lv[2]):'-'}`,L+170,12);
+  x.fillStyle='#4ade80';x.fillText(`${S.cfg.metric_label} ${lv?fmt(lv[3]):'-'}`,L+300,12);
+  x.fillStyle='#8fa1b8';x.fillText(`step ${d.train.last_step??'-'} · epoch ${d.train.last_epoch??'-'} · ${d.train.n} rows`,L+440,12);
+}
+function render(S_){S=S_;const c=S.cfg;$('title').textContent='LIVE · '+c.title+(S.mock?' · MOCK':'');$('tag').textContent=c.tag;$('nonce').textContent=c.nonce;$('mlabel').textContent=c.metric_label;
+  const d=S.data;$('sha').textContent=(d&&d.evidence_sha)||'-';const ph=(d&&d.phase)||'unknown';const e=$('phase');e.textContent=ph;e.className=ph;
+  $('age').textContent=S.ok?`data ${S.age_s.toFixed(1)}s old`:'⚠ '+(S.error||'no data');$('age').className=S.ok&&S.age_s<10?'dim':'err';
+  renderGpus(d);renderEval(S);drawChart(S);lastOk=Date.now();}
+async function refresh(){try{const r=await fetch('/api/state',{cache:'no-store'});render(await r.json());}catch(e){$('age').textContent='⚠ dashboard server unreachable';$('age').className='err'}}
+async function refreshVast(){try{const j=await (await fetch('/api/vast',{cache:'no-store'})).json();
+  const img=$('vast');$('vastinfo').textContent=j.has_image?`captured ${Math.round(j.img_age_s)}s ago`:'';
+  if(j.has_image){img.src='/vast.jpg?t='+Date.now();img.style.display='block'}else img.style.display='none';
+  const bad=!j.ok||(j.img_age_s!=null&&j.img_age_s>120);$('vastmsg').style.display=j.has_image&&!bad?'none':'block';
+  $('vastmsg').textContent=j.has_image?(bad?'⚠ '+(j.message||'stale'):''):(j.message||'no vast state');
+  $('vastmsg').style.top=j.has_image?'4px':'45%';$('vastmsg').style.zIndex=2;$('vastmsg').style.fontSize=j.has_image?'12px':'18px';}catch(e){}}
+window.__refresh=async()=>{await Promise.all([refresh(),refreshVast()]);await new Promise(r=>setTimeout(r,250));};
+setInterval(refresh,2000);setInterval(refreshVast,5000);refresh();refreshVast();
+</script></body></html>

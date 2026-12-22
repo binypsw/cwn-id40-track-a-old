@@ -1,0 +1,161 @@
+[
+  {
+    "id": "B01",
+    "title": "เก็บ Requirement และ User Story จากบทสัมภาษณ์",
+    "size": "S",
+    "depends_on": [],
+    "skill": "requirements",
+    "output": "hw/docs/USER-STORIES.md · REQUIREMENTS.md",
+    "done": true
+  },
+  {
+    "id": "B02",
+    "title": "ออกแบบสถาปัตยกรรม ER API Outbox/Dispatcher NGINX",
+    "size": "M",
+    "depends_on": [
+      "B01"
+    ],
+    "skill": "architecture",
+    "output": "hw/docs/DESIGN.md · TEST-DATA.md · BUGS-SECRET.md",
+    "done": true
+  },
+  {
+    "id": "B03",
+    "title": "ไลบรารีกติกา R1-R4 G1-G10 (pure functions) + unit test",
+    "size": "S",
+    "depends_on": [
+      "B02"
+    ],
+    "skill": "tdd",
+    "output": "hw/app/web/lib/rules.js · hw/test/rules-explain.test.mjs",
+    "done": true
+  },
+  {
+    "id": "B04",
+    "title": "ฐานข้อมูล PostgreSQL + auth + RBAC G12",
+    "size": "M",
+    "depends_on": [
+      "B02"
+    ],
+    "skill": "backend",
+    "output": "hw/app/web/lib/db.js · auth.js · app/api/*",
+    "done": true
+  },
+  {
+    "id": "B05",
+    "title": "Dispatcher: หยิบ 4:1 seq ลองซ้ำ 3 ครั้ง G6 sweeper",
+    "size": "L",
+    "depends_on": [
+      "B03",
+      "B04"
+    ],
+    "skill": "backend",
+    "output": "hw/app/web/lib/dispatcher.js · app/api/batches/route.js",
+    "done": true
+  },
+  {
+    "id": "B06",
+    "title": "หน้าเว็บทั้ง 5 หน้า + data-testid + build-stamp",
+    "size": "M",
+    "depends_on": [
+      "B04"
+    ],
+    "skill": "frontend",
+    "output": "hw/app/web/app/**",
+    "done": true
+  },
+  {
+    "id": "B07",
+    "title": "mock-ai 2 ตัว + NGINX least_conn/failover + docker compose",
+    "size": "M",
+    "depends_on": [
+      "B02"
+    ],
+    "skill": "devops",
+    "output": "hw/app/docker-compose.yml · nginx/ · mock-ai/",
+    "done": true
+  },
+  {
+    "id": "B08",
+    "title": "Smoke test ทั้งระบบ + BUG_MODE 3 จุด",
+    "size": "M",
+    "depends_on": [
+      "B05",
+      "B06",
+      "B07"
+    ],
+    "skill": "test-automation",
+    "output": "hw/test/smoke.mjs · gen-images.mjs",
+    "done": true
+  },
+  {
+    "id": "B09",
+    "title": "รีวิวโค้ด/กติกาเทียบ DESIGN โดยผู้รีวิวอิสระ",
+    "size": "S",
+    "depends_on": [
+      "B08"
+    ],
+    "skill": "review",
+    "output": "hw/test/PLAN-REVIEW.md",
+    "done": false
+  },
+  {
+    "id": "B10",
+    "title": "สคริปต์เทรน yolo11s (baseline ที่ epoch 3) บน GPU เช่า",
+    "size": "M",
+    "depends_on": [
+      "B02"
+    ],
+    "skill": "ml-training",
+    "output": "hw/app/ai/train/train_yolo.py · results/train/*",
+    "done": false
+  },
+  {
+    "id": "B11",
+    "title": "Serving FastAPI + micro-batching 2 GPU + NGINX + loadgen + failover",
+    "size": "L",
+    "depends_on": [
+      "B10"
+    ],
+    "skill": "gpu-serving",
+    "output": "hw/app/ai/serve/* · loadgen/* · results/serving/*",
+    "done": false
+  },
+  {
+    "id": "B12",
+    "title": "E2E Playwright V1-V16 และ BUG-HUNT V17",
+    "size": "M",
+    "depends_on": [
+      "B08"
+    ],
+    "skill": "e2e-testing",
+    "output": "hw/test/e2e/* · test/BUG-HUNT.md",
+    "done": false
+  },
+  {
+    "id": "B13",
+    "title": "วัดคุณภาพ hidden_eval baseline/trained + COMPARE.md",
+    "size": "M",
+    "depends_on": [
+      "B10",
+      "B11"
+    ],
+    "skill": "evaluation",
+    "output": "hw/app/ai/eval/run_eval.py · results/quality/*",
+    "done": false
+  },
+  {
+    "id": "B14",
+    "title": "ปิดงาน: หลักฐานสด Release hw-final cost.md DELIVERY.md",
+    "size": "S",
+    "depends_on": [
+      "B09",
+      "B11",
+      "B12",
+      "B13"
+    ],
+    "skill": "release",
+    "output": "tag hw-final · results/cost.md",
+    "done": false
+  }
+]

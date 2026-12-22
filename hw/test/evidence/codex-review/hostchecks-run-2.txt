@@ -1,0 +1,8 @@
+[2026-12-22T10:49:23.755Z] == TC-HOST-6 failover-live: stop mock-ai-1 while 150 items are in flight
+[2026-12-22T10:49:25.947Z] mock-ai-1 stopped with 138 items still unfinished
+[2026-12-22T10:49:25.947Z] PASS  the stop really happened mid-traffic (items were still unfinished)  :: 138
+[2026-12-22T10:49:30.098Z] PASS  150/150 finished without ERROR  :: OK
+[2026-12-22T10:49:30.104Z] PASS  telemetry shows exactly one upstream down and one up  :: [{"upstream":"172.18.0.2:8000","state":"down","count":21},{"upstream":"172.18.0.3:8000","state":"up","count":129}]
+[2026-12-22T10:49:30.105Z] PASS  late items (seq>100) were served by the surviving upstream only  :: 172.18.0.3:8000
+[2026-12-22T10:49:47.086Z] PASS  cleanup: after restart both upstreams are up again  :: [{"upstream":"172.18.0.2:8000","state":"up","count":33},{"upstream":"172.18.0.3:8000","state":"up","count":147}]
+[2026-12-22T10:49:47.086Z] SUMMARY: ALL PASS  (phases: failover-live)

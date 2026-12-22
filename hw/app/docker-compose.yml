@@ -1,0 +1,81 @@
+# SiteGate - mock mode stack. Usage: cp .env.example .env && docker compose up -d --build
+name: sitegate
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sitegate
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-sitegate}
+      POSTGRES_DB: sitegate
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sitegate -d sitegate"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  mock-ai-0:
+    build: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      MOCK_NAME: mock-ai-0
+    restart: unless-stopped
+
+  mock-ai-1:
+    build: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      MOCK_NAME: mock-ai-1
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-mock-dev-key}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-40a-jfk4by}
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./logs:/var/log/hw
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    environment:
+      STUDENT_TAG: ${STUDENT_TAG:-hw-40a-jfk4by}
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-dev-key}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      DATABASE_URL: ${DATABASE_URL:-postgres://sitegate:sitegate@db:5432/sitegate}
+      SESSION_SECRET: ${SESSION_SECRET:-dev-session-secret-change-me}
+      DISPATCH_CONCURRENCY: ${DISPATCH_CONCURRENCY:-6}
+      KNOWN_UPSTREAMS: ${KNOWN_UPSTREAMS:-mock-ai-0:8000,mock-ai-1:8000}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      GIT_COMMIT: ${GIT_COMMIT:-}
+    ports:
+      - "${WEB_PORT:-3430}:3430"
+    volumes:
+      # read-only .git so build-stamp can show the short commit without a git binary
+      - ../../.git:/repo-git:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3430/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    restart: unless-stopped
+
+volumes:
+  pgdata:

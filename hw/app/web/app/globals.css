@@ -1,0 +1,32 @@
+:root { --fg:#1b2430; --muted:#5b6776; --line:#d5dbe3; --bg:#f5f7fa; --card:#fff; --brand:#0b5cad; --ok:#1d7a3e; --warn:#b26a00; --alert:#c62828; --invalid:#6a1b9a; --error:#455a64; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, "Segoe UI", Tahoma, sans-serif; color:var(--fg); background:var(--bg); }
+header.top { background:var(--brand); color:#fff; padding:10px 20px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+header.top a { color:#fff; text-decoration:none; opacity:.9; }
+header.top a:hover { text-decoration:underline; opacity:1; }
+header.top .brand { font-weight:700; font-size:18px; }
+header.top .who { margin-left:auto; font-size:14px; }
+main { max-width:1280px; margin:20px auto; padding:0 20px 60px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin-bottom:16px; }
+h1 { font-size:22px; margin:0 0 12px; }
+label { display:block; margin:10px 0 4px; font-size:14px; color:var(--muted); }
+input[type=text], input[type=password], input[type=date], select, textarea { padding:8px 10px; border:1px solid var(--line); border-radius:6px; font-size:15px; min-width:260px; }
+button, .btn { background:var(--brand); color:#fff; border:0; border-radius:6px; padding:9px 16px; font-size:15px; cursor:pointer; text-decoration:none; display:inline-block; }
+button.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+button:disabled { opacity:.5; cursor:not-allowed; }
+.error { color:var(--alert); margin-top:10px; white-space:pre-wrap; }
+.success { color:var(--ok); margin-top:10px; }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+th { background:#eef2f7; position:sticky; top:0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; color:#fff; background:var(--muted); }
+.badge.OK { background:var(--ok); } .badge.WARN { background:var(--warn); } .badge.ALERT { background:var(--alert); }
+.badge.INVALID { background:var(--invalid); } .badge.ERROR { background:var(--error); }
+.badge.QUEUED, .badge.PROCESSING { background:#78909c; }
+.red { color:var(--alert); font-weight:700; }
+.muted { color:var(--muted); font-size:13px; }
+.dialog-bg { position:fixed; inset:0; background:rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; z-index:10; }
+.dialog { background:#fff; border-radius:8px; padding:20px; width:min(480px, 92vw); }
+.dialog .row { display:flex; gap:10px; margin-top:14px; }
+footer.stamp { text-align:center; color:var(--muted); font-size:12px; padding:14px; border-top:1px solid var(--line); }
+mono, .mono { font-family: ui-monospace, Consolas, monospace; font-size:12px; }

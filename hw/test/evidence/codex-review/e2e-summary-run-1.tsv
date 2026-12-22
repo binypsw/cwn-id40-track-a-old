@@ -1,0 +1,125 @@
+TC-AUTH-1	PASS	2.0	four accounts can log in (FR-01, V1)	
+TC-AUTH-2	PASS	0.6	wrong password is rejected with login-error (FR-01)	
+TC-AUTH-3	PASS	0.6	unknown user and empty credentials are rejected (FR-01)	
+TC-AUTH-4	PASS	0.8	logout ends the session (FR-01, FR-02)	
+TC-HEALTH-1	PASS	0.3	/api/health answers 200 {"status":"ok"} (FR-18, NFR-06)	
+TC-STAMP-1	PASS	1.6	build-stamp on every page: tag, mode, commit, UTC time (FR-16)	
+TC-API-1	PASS	4.1	test API needs a valid X-Test-Key on both endpoints; rejected calls change nothing (FR-17)	
+TC-NGINX-1	PASS	4.0	NGINX refuses /detect without or with a wrong Bearer key (FR-08, NFR-07; replaces manual TC-MAN-3)	
+TC-API-2	PASS	1.6	reset clears items and restarts seq at 1; users survive (FR-17)	
+TC-OK-1	PASS	2.5	an ordinary item gets OK (V1, FR-10)	
+TC-R1-1	PASS	2.4	R1 NH=0 -> OK	
+TC-R1-2	PASS	2.4	R1 NH=1 -> ALERT	
+TC-R1-3	PASS	2.4	R1 NH=2 -> ALERT	
+TC-R2-1	PASS	2.3	R2 NM=0 -> OK	
+TC-R2-2	PASS	2.3	R2 NM=1 -> WARN	
+TC-R2-3	PASS	2.4	R2 NM=2 -> ALERT	
+TC-R2-4	PASS	2.4	R2 NM=3 -> ALERT	
+TC-R3-1	PASS	2.3	R3 P=4 NV=1 (25%) -> WARN	
+TC-R3-2	PASS	2.3	R3 P=4 NV=2 (50% exactly) -> WARN	
+TC-R3-3	PASS	2.4	R3 P=4 NV=3 (75%) -> ALERT	
+TC-R3-4	PASS	2.3	R3 P=3 NV=1 (33%) -> WARN	
+TC-R3-5	PASS	2.4	R3 P=3 NV=2 (66%) -> ALERT	
+TC-R3-6	PASS	2.4	R3 P=1 NV=1 (100%) -> ALERT	
+TC-R4-1	PASS	2.4	R4 P=0 -> INVALID	
+TC-R4-2	PASS	2.4	R4 P=1 -> OK	
+TC-R4-3	PASS	2.3	R4 P=2 -> OK	
+TC-R4-4	PASS	2.4	R4 P=15 -> OK	
+TC-R4-5	PASS	2.4	R4 P=16 -> INVALID	
+TC-R4-6	PASS	2.3	R4 P=17 -> INVALID	
+TC-PRI-1	PASS	2.3	G7 INVALID beats ALERT	
+TC-PRI-2	PASS	2.3	G7 ALERT beats WARN	
+TC-PRI-3	PASS	2.4	G7 P=0 beats NH	
+TC-PRI-4	PASS	2.4	G7 NM=1 (WARN) and NV=1 of 4 (WARN) together stay WARN (REQUIREMENTS G7 example p4_nm1_nv1)	
+TC-PRI-5	PASS	2.4	G7 R1 ALERT (NH=1) beats R2 WARN (NM=1)	
+TC-MOCK-1	PASS	2.3	mock: malformed file name -> p3_nh0_nm0_nv0 -> OK	
+TC-MOCK-2	PASS	2.3	mock: suffix after the pattern is ignored (NM=1 WARN, NV 4/6 ALERT)	
+TC-MOCK-3	PASS	2.4	a PNG upload is classified the same way (G2, FR-19)	
+TC-G1-1	PASS	0.5	empty batch (0 files) is rejected (G1, FR-04)	
+TC-G1-2	PASS	2.4	batch of 1 is accepted (G1, FR-03)	
+TC-G1-3	PASS	2.4	batch of 30 is accepted and all 30 reach a final state within 60 s (<= 60 s, timer starts at submit) (G1, NFR-05, V1)	
+TC-G1-4	PASS	0.6	batch of 31 is rejected as a whole (G1, FR-04)	
+TC-G2-1	PASS	2.8	image of exactly 5 MiB is accepted (G2)	
+TC-G2-2	PASS	2.7	image of 5 MiB - 1 byte is accepted (G2)	
+TC-G2-3	PASS	1.0	image of 5 MiB + 1 byte is rejected (G2)	
+TC-G2-4	PASS	0.6	one .gif among 5 good files rejects the whole batch (G2, FR-04)	
+TC-G2-5	PASS	2.3	a .png image is accepted (G2)	
+TC-G2-6	PASS	0.6	a .jpg name with GIF bytes is rejected (G2 magic bytes)	
+TC-G2-7	PASS	1.0	one oversized file among good ones rejects the whole batch (G2)	
+TC-G3-1	PASS	2.4	urgent batch of 4 is accepted, data-urgent=true (G3)	
+TC-G3-2	PASS	2.4	urgent batch of 5 is accepted (G3)	
+TC-G3-3	PASS	0.6	urgent batch of 6 is rejected as a whole (G3)	
+TC-G3-4	PASS	2.3	normal batch of 6 is accepted, data-urgent=false (G3)	
+TC-STORE-1	PASS	2.7	accepted items are stored QUEUED with unit/urgent, no seq until picked (FR-06, FR-07)	
+TC-G1-5	PASS	0.6	the submission API itself rejects every invalid batch and stores nothing, also when rows already exist (G1-G3, FR-04)	
+TC-G2-8	PASS	2.8	two valid 3 MiB images in one batch (6 MiB in total) are accepted: the 5 MiB limit is per image (G2)	
+TC-G3-5	PASS	0.2	urgent batch of 0 is rejected (G3 lower bound, G1)	
+TC-G3-6	PASS	2.4	urgent batch of 1 is accepted, data-urgent=true (G3 lower bound)	
+TC-G4-1	PASS	2.3	paused: 10 normal + 5 + 5 urgent, then resume: <=4 urgent in a row, all urgent before 3rd normal (G4, V9)	
+TC-G4-2	PASS	2.3	4 urgent in a row while normal waits -> next must be normal (G4)	
+TC-G4-3	PASS	2.3	3 urgent in a row with normal waiting -> next may be urgent (G4)	
+TC-G4-4	PASS	2.2	no normal waiting: urgent items may follow each other without limit (G4)	
+TC-G4-5	PASS	2.3	same group is picked in received order (G4)	
+TC-G4-6	PASS	4.1	seq starts at 1, +1 each, no gaps or duplicates; reset restarts at 1 (FR-07, FR-17)	
+TC-G5-1	PASS	3.8	fail2: two failures then success -> ALERT (the fail2 file is p5_nh1), attempts=3, exactly 3 upstream calls (G5, V10)	
+TC-G5-2	PASS	6.4	poison: 3 failures -> ERROR, attempts stays 3, no 4th try (G5, V10)	
+TC-G5-3	PASS	2.2	a poison item does not drag the rest of its batch down (G5, V10)	
+TC-G5-4	PASS	4.5	an ERROR item can be submitted again as a new item (FR-20)	
+TC-G6-1	PASS	0.8	P+n = 199 is accepted (G6, FR-05)	
+TC-G6-2	PASS	0.7	P+n = 200 is accepted (G6)	
+TC-G6-3	PASS	0.8	P+n = 201 -> 429 with Retry-After: 60, nothing stored (G6)	
+TC-G6-4	PASS	0.7	P=180, n=30 (210) -> 429 Retry-After: 120 (G6)	
+TC-G6-5	PASS	0.7	urgent batch is accepted even at P=200 (G6, G3)	
+TC-G6-6	PASS	0.7	pending urgent items are not counted in P: 199 normal + 5 urgent -> 1 normal is accepted (200), the next is 429 (G6)	
+TC-G6-9	PASS	3.0	concurrent submissions at P=199: exactly one 1-item batch is accepted, the others get 429 (G6, FR-05)	
+TC-G6-7	PASS	3.0	Retry-After formula: P+n=208 -> 60, 209 -> 120 (G6)	
+TC-G6-8	PASS	8.6	after the queue drains, normal batches are accepted again (G6, FR-05)	
+TC-TEL-1	PASS	2.4	telemetry-pending counts only normal QUEUED+PROCESSING items; admin only (FR-15)	
+TC-RES-1	PASS	11.9	/results lists >= 300 rows on one page, newest on top (FR-11)	
+TC-RES-2	PASS	1.0	a later batch appears above an earlier one (FR-11)	
+TC-G8-1	PASS	1.2	reason of 9 characters is rejected, status unchanged (G8, FR-12, V12)	
+TC-G8-2	PASS	0.9	reason of exactly 10 characters is accepted; original status kept (G8, FR-12)	
+TC-G8-3	PASS	1.2	reason of 11 characters is accepted (G8)	
+TC-G8-4	PASS	1.2	Thai reason of 9 code points is rejected (G8 Unicode count)	
+TC-G8-5	PASS	0.8	Thai reason of 10 code points is accepted (G8 Unicode count)	
+TC-G8-6	PASS	1.2	8 characters padded with spaces is rejected: trim before counting (G8)	
+TC-G8-7	PASS	1.6	two overrides: original_status is still the first model result (G8, FR-12)	
+TC-G8-8	PASS	1.4	only reviewer may override: staff1, admin1, anonymous get 403/401 and nothing changes (G8, G12, V12)	
+TC-G8-9	PASS	1.4	override-open is shown on finished items to reviewer, never to staff (G8, G12)	
+TC-G8-10	PASS	1.2	reason "12345678😀" is 9 code points (10 UTF-16 units) and is rejected (G8 code-point count)	
+TC-G8-11	PASS	1.1	reason "123456789😀" is 10 code points and is accepted (G8 code-point count)	
+TC-G9-1	PASS	1.3	rate = OK/(OK+WARN+ALERT), INVALID/ERROR in total only: 7 OK 1 WARN 1 ALERT 1 INVALID 1 ERROR -> 77.8 (G9, FR-13)	
+TC-G9-2	PASS	1.2	only INVALID and ERROR -> ok_rate NA, total 7, not red (G9, G11)	
+TC-G9-3	PASS	1.5	INVALID and ERROR are not counted: 8 OK 5 INVALID 2 ERROR -> 100.0 (G9)	
+TC-G9-4	PASS	2.8	report follows overrides: 5 OK 5 ALERT = 50.0 red -> override 4 ALERT to OK -> 90.0 (G9, V13)	
+TC-G9-5	PASS	1.0	day boundary in Asia/Bangkok: 23:59:59+07 and 00:00:00+07 fall on different days (G9)	
+TC-G9-6	PASS	0.7	rounding: 1 OK of 3 -> 33.3 (G9)	
+TC-G9-7	PASS	1.0	half-up rounding: 1 OK of 16 = 6.25 -> 6.3 (G9)	
+TC-G9-8	PASS	0.4	report-date defaults to today in Asia/Bangkok (FR-13)	
+TC-G9-9	PASS	0.8	one report-row per unit (U1 and U2), each with its own counts (FR-13)	
+TC-G10-1	PASS	3.9	rate 89.0 (89 OK + 11 ALERT) is red (G10)	
+TC-G10-2	PASS	0.8	rate exactly 90.0 (9 OK + 1 ALERT) is NOT red (G10, V13)	
+TC-G10-3	PASS	0.8	rate above the line 90.9 (10 OK + 1 WARN) is not red (G10)	
+TC-G10-4	PASS	0.8	rate just below the line 88.9 (8 OK + 1 ALERT) is red (G10)	
+TC-G11-1	PASS	0.5	CSV export has the exact header columns (G11, FR-14)	
+TC-G11-2	PASS	1.4	CSV numbers equal the report-row numbers, NA when no denominator (G11, V13)	
+TC-G11-3	PASS	2.9	CSV endpoint is reviewer-only (G11, G12)	
+TC-G10-5	PASS	4.0	rate 89.9 (89 OK + 10 WARN) is red (G10 line - 0.1)	
+TC-G10-6	PASS	4.0	rate 90.1 (91 OK + 10 WARN) is not red (G10 line + 0.1)	
+TC-G10-7	PASS	7.7	the rounded rate is compared, not the raw one: 188 OK of 209 valid = 89.952 -> 90.0 -> not red (G9, G10, US-16; DESIGN 11)	
+TC-G11-4	PASS	1.0	CSV for a selected date: only that date, per unit, exact values (G11, FR-14)	
+TC-G12-1	PASS	0.8	staff2 does not see U1 items in /results (G12, NFR-12, V14)	
+TC-G12-2	PASS	3.2	staff1 sees only U1 through the API as well (G12, NFR-12)	
+TC-G12-3	PASS	0.5	admin1 cannot use /submit /results /report and cannot submit (G12, V14)	
+TC-G12-4	PASS	0.4	staff1 cannot open /telemetry or /report (G12, V14)	
+TC-G12-5	PASS	1.0	reviewer1 sees U1 and U2 rows with override-open (G12)	
+TC-G12-6	PASS	0.4	reviewer1 cannot submit work (G12, FR-03)	
+TC-G12-7	PASS	0.3	anonymous visitors are sent to /login and get 401 from the API (G12, FR-02)	
+TC-G12-8	PASS	0.4	admin1 sees /telemetry (FR-15, G12)	
+TC-G12-9	PASS	1.6	staff1 and staff2 see only their own unit in the UI and the API, both directions, with both units seeded (G12, NFR-12)	
+TC-G12-10	PASS	0.6	reviewer1 and staff2 cannot open the /telemetry page (G12, V14)	
+TC-G12-11	PASS	0.2	staff cannot submit for another unit: a spoofed unit field is ignored, the item stays in the staff unit (G12, FR-02)	
+TC-FO-1	FAIL	1.9	30 items use both upstreams: 2 upstream-rows with count>0, 2 addresses in nginx log (V15, FR-08, FR-15)	Error: expect(received).toHaveLength(expected) | Expected length: 30 | Received length: 31
+TC-NFR8-1	PASS	2.2	every request_id in results appears exactly once in nginx_access.log; ids unique, upstream matches; retries add one line each (NFR-08, FR-08)	
+TC-FO-2	PASS	2.7	@failover mock-ai-1 stopped: 20 items all finish non-ERROR, its upstream-row is down (V16)	
+TOTAL 124 PASS 123 FAIL 1

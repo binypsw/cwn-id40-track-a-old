@@ -1,0 +1,17 @@
+{
+  "name": "cwn-live-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Live Training Dashboard + timelapse capture tooling (CWN final homework evidence)",
+  "scripts": {
+    "server": "node dashboard_server.mjs",
+    "capture": "node capture_timelapse.mjs",
+    "vast-login": "node save_vast_state.mjs",
+    "backcheck": "node record_vast_backcheck.mjs",
+    "scenes": "node capture_gpu_scenes.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

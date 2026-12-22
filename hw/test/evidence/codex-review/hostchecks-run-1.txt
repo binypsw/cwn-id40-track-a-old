@@ -1,0 +1,53 @@
+[2026-12-22T10:41:30.033Z] == TC-HOST-1 store: persisted fields (psql)
+[2026-12-22T10:41:30.401Z] PASS  paused: all 3 rows QUEUED, no seq, attempts 0, unit U1, urgent f, created_at recent  :: QUEUED|-|0|U1|f|t ; QUEUED|-|0|U1|f|t ; QUEUED|-|0|U1|f|t
+[2026-12-22T10:41:31.639Z] PASS  gate.jpg: raw model_result is exactly P=3 NH=0 NM=0 NV=0 (fallback parsing)  :: {"P":3,"NH":0,"NM":0,"NV":0}
+[2026-12-22T10:41:32.103Z] PASS  PNG p5_nh1: raw P=5 NH=1 NM=0 NV=0 and status ALERT (non-OK fixture)  :: {"P":5,"NH":1,"NM":0,"NV":0}
+[2026-12-22T10:41:32.350Z] PASS  fail2: exactly 3 attempt rows, statuses 500,500,200 with upstream + request id stored  :: 1|500|t|t ; 2|500|t|t ; 3|200|t|t
+[2026-12-22T10:41:32.569Z] PASS  items.request_id / items.upstream equal the last attempt row  :: t|t
+[2026-12-22T10:41:32.811Z] PASS  every DONE item has upstream, request_id and raw model_result  :: rows missing: 0
+[2026-12-22T10:41:32.811Z] == TC-HOST-2 audit: override history (psql)
+[2026-12-22T10:41:33.205Z] PASS  override 1 ALERT->OK accepted
+[2026-12-22T10:41:34.326Z] PASS  override 2 OK->WARN accepted
+[2026-12-22T10:41:34.564Z] PASS  two audit rows kept (first one not overwritten)  :: [["ALERT","OK","reviewer1","first reason, long enough"],["OK","WARN","reviewer1","second reason, long enough"]]
+[2026-12-22T10:41:34.564Z] PASS  old/new status chain ALERT>OK then OK>WARN
+[2026-12-22T10:41:34.564Z] PASS  reviewer identity stored (reviewer1 on both)
+[2026-12-22T10:41:34.564Z] PASS  both reasons stored verbatim
+[2026-12-22T10:41:34.564Z] PASS  timestamps are "now" and increasing
+[2026-12-22T10:41:34.801Z] PASS  items.original_status stays ALERT, status is WARN  :: ALERT|WARN
+[2026-12-22T10:41:34.807Z] NOTE  /api/results exposes: {"id":"8b511a42-797e-465f-bc52-8498689fc290","item":"p5_nh1_nm0_nv0_audit.jpg","unit":"U1","urgent":false,"status":"WARN","state":"DONE","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.18.0.3:8000","request_id":"7f96951cc90c7818b6ba7f2dafa34372","created_at":"2026-12-22T10:41:32.880Z","batch_id":"3de34edb-8bc7-41f7-acc9-091812ab0a3b"}  -> reviewer/time of an override are stored but NOT returned by the API and NOT shown in /results (US-12 'ย้อนดู ... ผู้แก้ และเวลาแก้')
+[2026-12-22T10:41:34.807Z] == TC-HOST-3 g6proc: 1 PROCESSING + 199 QUEUED -> normal 1 gets 429
+[2026-12-22T10:41:35.065Z] PASS  1 item accepted
+[2026-12-22T10:41:35.302Z] PASS  P=199 (1 PROCESSING + 198 QUEUED) + 1 -> accepted (200)  :: 201
+[2026-12-22T10:41:35.533Z] states now: PROCESSING|1 ; QUEUED|199
+[2026-12-22T10:41:35.540Z] PASS  P=200 with 1 item PROCESSING + 199 QUEUED, +1 -> 429 Retry-After 60 (PROCESSING counts toward P)  :: 429 60
+[2026-12-22T10:41:35.773Z] PASS  the held item was still PROCESSING during the check (done within the 60 s upstream timeout)  :: 0.6 s
+[2026-12-22T10:41:43.325Z] PASS  after unpausing, all 200 accepted items finish
+[2026-12-22T10:41:43.326Z] == TC-HOST-4 testapi-off: ENABLE_TEST_API=0
+[2026-12-22T10:41:45.574Z] PASS  reset with the CORRECT key is refused when the feature is off  :: 404
+[2026-12-22T10:41:45.574Z] PASS  dispatcher with the CORRECT key is refused when the feature is off  :: 404
+[2026-12-22T10:41:47.328Z] PASS  X-Test-Time is ignored when the feature is off (item dated today, not 2026-03-10)  :: 2026-12-22
+[2026-12-22T10:41:47.340Z] PASS  dispatcher was not paused by the refused call (item finished)
+[2026-12-22T10:41:49.488Z] PASS  restored: ENABLE_TEST_API=1 again, reset works
+[2026-12-22T10:41:49.489Z] == TC-HOST-5 restart: web restarted while 3 items are PROCESSING (DESIGN 6.4: sweeper after 90 s)
+[2026-12-22T10:41:49.841Z] PASS  3 items held in PROCESSING (deterministic: upstream paused)
+[2026-12-22T10:42:21.929Z] PASS  30 s after restart the 3 items are still PROCESSING (not lost, not re-picked before the 90 s sweep)  :: PROCESSING,PROCESSING,PROCESSING
+[2026-12-22T10:43:21.769Z] PASS  all 3 recovered to a final state; none lost, none duplicated  :: OK/a1,OK/a1,OK/a1
+[2026-12-22T10:43:21.769Z] PASS  recovery took roughly the 90 s sweep (60..140 s after restart)  :: 90 s
+[2026-12-22T10:43:21.769Z] attempts after recovery: 1,1,1 (DESIGN 6.4 says attempts is not incremented by the sweep)
+[2026-12-22T10:43:21.769Z] PASS  attempts <= 3 and seq 1..3 unique  :: 3,2,1
+[2026-12-22T10:43:21.930Z] == TC-HOST-6 failover-live: stop mock-ai-1 while 150 items are in flight
+[2026-12-22T10:43:24.110Z] mock-ai-1 stopped with 138 items still unfinished
+[2026-12-22T10:43:24.110Z] PASS  the stop really happened mid-traffic (items were still unfinished)  :: 138
+[2026-12-22T10:43:27.720Z] PASS  150/150 finished without ERROR  :: OK
+[2026-12-22T10:43:27.727Z] PASS  telemetry shows exactly one upstream down and one up  :: [{"upstream":"172.18.0.2:8000","state":"down","count":21},{"upstream":"172.18.0.3:8000","state":"up","count":129}]
+[2026-12-22T10:43:27.727Z] PASS  late items (seq>100) were served by the surviving upstream only  :: 172.18.0.3:8000
+[2026-12-22T10:43:32.006Z] FAIL  cleanup: after restart both upstreams are up again  :: [{"upstream":"172.18.0.2:8000","state":"down","count":21},{"upstream":"172.18.0.3:8000","state":"up","count":139}]
+[2026-12-22T10:43:32.006Z] == TC-HOST-7 timeout: upstream delay 65 s (> 60 s timeout) and 55 s (< 60 s)
+[2026-12-22T10:46:39.326Z] PASS  delay 65 s -> ERROR with attempts=3  :: ERROR attempts=3 after 181 s
+[2026-12-22T10:46:39.326Z] PASS  3 timeouts take about 3 x 60 s (170..215 s)  :: 181 s
+[2026-12-22T10:46:44.350Z] PASS  exactly 3 /detect calls reached nginx, none after the ERROR (no 4th)  :: 499,499,499
+[2026-12-22T10:47:54.356Z] PASS  still 3 calls 70 s later (no late 4th)
+[2026-12-22T10:48:56.349Z] PASS  delay 55 s (< 60 s) -> succeeds on the first attempt (ALERT, attempts=1)  :: ALERT attempts=1 after 56 s
+[2026-12-22T10:49:02.677Z] PASS  cleanup: default delay restored, a normal item finishes fast
+[2026-12-22T10:49:02.677Z] SUMMARY: 1 FAILURE(S)  (phases: store, audit, g6proc, testapi-off, restart, failover-live, timeout)
+EXIT 1

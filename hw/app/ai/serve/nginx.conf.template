@@ -1,0 +1,43 @@
+# Template rendered by render_nginx.py (placeholders in @...@). Real run: upstream host 127.0.0.1, listen 8080.
+# The API key is NOT in this file: it lives in the key include file (generated at launch from $AI_API_KEY, never committed).
+# Rendered copies are saved as results/serving/nginx.conf, nginx_c1.conf, nginx_c2.conf (still key-free).
+# Only port 8080 is opened to the internet; upstreams are 127.0.0.1 only (K8).
+
+worker_processes auto;
+pid @RUN_DIR@/nginx.pid;
+error_log @ERROR_LOG@ warn;
+events { worker_connections 4096; }
+
+http {
+    log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-40a-jfk4by';
+    access_log @ACCESS_LOG@ hw;
+    client_max_body_size 32m;
+    client_body_buffer_size 8m;   # keep image uploads in memory (no "buffered to a temporary file" warnings in nginx_error.log)
+    include @KEY_INC@;   # the include defines: map $http_authorization $hw_auth_ok { default 0; "Bearer <key>" 1; }
+
+    upstream gpu {
+        least_conn;
+@UPSTREAMS@
+        keepalive 64;
+    }
+
+    server {
+        listen @LISTEN@;
+        location /detect {
+            default_type application/json;
+            add_header X-Request-Id $request_id always;
+            add_header X-Upstream $upstream_addr always;
+            if ($hw_auth_ok = 0) { return 401 '{"error":"unauthorized"}'; }
+            proxy_pass http://gpu;
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_set_header X-Request-Id $request_id;
+            proxy_next_upstream error timeout non_idempotent;
+            # >= number of upstreams: least_conn prefers idle (= dead) servers, so a request may meet several dead ones in a row
+            proxy_next_upstream_tries 8;
+            proxy_connect_timeout 1s;
+            proxy_read_timeout 60s;
+            proxy_send_timeout 60s;
+        }
+    }
+}

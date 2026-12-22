@@ -1,0 +1,32 @@
+# Overlay that adds the Playwright runner. Usage (from hw/app):
+#   WEB_PORT=3440 docker compose -p sg40a up -d --build
+#   docker compose -p sg40a -f docker-compose.yml -f docker-compose.e2e.yml --profile e2e run --rm e2e
+# (or just: bash ../test/e2e/run.sh)
+services:
+  e2e:
+    profiles: ["e2e"]
+    build:
+      context: ../test/e2e
+    image: sg40a-e2e:latest
+    working_dir: /app
+    environment:
+      BASE_URL: ${E2E_BASE_URL:-http://host.docker.internal:3440}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      NGINX_LOG: /logs/nginx_access.log
+      PW_PHASE: ${PW_PHASE:-main}
+      RESULTS_JSON: ${RESULTS_JSON:-/app/out/results.json}
+      GIF_DIR: ${GIF_DIR:-/gif}
+      FAIL_DIR: ${FAIL_DIR:-/failures}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../test/e2e/tests:/app/tests:ro
+      - ../test/e2e/lib:/app/lib:ro
+      - ../test/e2e/scripts:/app/scripts:ro
+      - ../test/e2e/explore:/app/explore
+      - ../test/e2e/playwright.config.ts:/app/playwright.config.ts:ro
+      - ../test/e2e/out:/app/out
+      - ./logs:/logs:ro
+      - ../evidence/gif:/gif
+      - ../test/evidence:/evidence
+      - ../test/evidence/bughunt:/failures

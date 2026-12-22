@@ -1,0 +1,44 @@
+# Rehearsal stack: docker compose -p dash40 up -d --build   (host port 19040/19041 -> dashboard; see README / rehearse.sh)
+name: dash40
+services:
+  remote:                      # fake rented machine: sshd + mock_remote.mjs writing ~/hw/results/*, PHASE, fake nvidia-smi, ~/evidence git repo
+    build: .
+    command: ["bash", "/app/remote_entry.sh"]
+    environment:
+      MOCK_PHASES: ${MOCK_PHASES:-setup:6,train:100,eval:60,teardown:100000}
+    volumes:
+      - keys:/keys
+  dash:
+    build: .
+    depends_on: [remote]
+    environment:
+      DASH_BIND: 0.0.0.0
+      DASH_PORT: ${DASH_PORT:-19040}
+      REMOTE_HOST: remote
+      REMOTE_USER: root
+      SSH_KEY: /keys/id
+      SSH_STRICT: "no"
+      SSH_KNOWN_HOSTS: /dev/null
+    ports:
+      - "${DASH_HOST_PORT:-19040}:${DASH_PORT:-19040}"
+    volumes:
+      - keys:/keys:ro
+      - state:/app/.state
+  capture:
+    build: .
+    profiles: [capture]
+    depends_on: [dash]
+    command: ["node", "capture_timelapse.mjs", "--url", "http://dash:${DASH_PORT:-19040}/", "--vast-url", "http://dash:${DASH_PORT:-19040}/mock/vast", "--allow-no-state", "--interval", "${CAPTURE_INTERVAL:-20}", "--exit-on-phase", "teardown"]
+    environment:
+      REMOTE_HOST: remote
+      REMOTE_USER: root
+      SSH_KEY: /keys/id
+      SSH_STRICT: "no"
+      SSH_KNOWN_HOSTS: /dev/null
+    volumes:
+      - keys:/keys:ro
+      - state:/app/.state
+      - ./out:/app/out
+volumes:
+  keys:
+  state:

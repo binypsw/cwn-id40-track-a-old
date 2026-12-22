@@ -1,0 +1,40 @@
+## G3 urgent batch size (expect accept 1..5, reject 6)
+urgent n=1 -> 201
+urgent n=2 -> 201
+urgent n=3 -> 201
+urgent n=4 -> 201
+urgent n=5 -> 400
+urgent n=6 -> 400
+## G1 normal batch size (expect accept 1 and 30, reject 31)
+normal n=1 -> 201
+normal n=30 -> 201
+normal n=31 -> 400
+## R-rules: file -> status
+p4_nh0_nm0_nv1 -> WARN
+p4_nh0_nm0_nv2 -> ALERT
+p4_nh0_nm0_nv3 -> ALERT
+p2_nh0_nm0_nv1 -> ALERT
+p6_nh0_nm0_nv3 -> ALERT
+p10_nh0_nm0_nv5 -> ALERT
+p5_nh1_nm0_nv0 -> ALERT
+p5_nh0_nm1_nv0 -> WARN
+p5_nh0_nm2_nv0 -> ALERT
+p0_nh0_nm0_nv0 -> INVALID
+p1_nh0_nm0_nv0 -> OK
+p15_nh0_nm0_nv0 -> OK
+p16_nh0_nm0_nv0 -> INVALID
+p16_nh1_nm0_nv0 -> INVALID
+## G6 ceiling with dispatcher paused (P = queued normal)
+P=169 n=30 (P+n=199) -> 201
+P=170 n=30 (P+n=200) -> 429 Retry-After 60
+P=150 n=49 (P+n=199) -> 400
+P=150 n=50 (P+n=200) -> 400
+P=150 n=51 (P+n=201) -> 400
+P=199 n=1 (P+n=200) -> 429 Retry-After 60
+P=200 n=1 (P+n=201) -> fill failed 429 at remaining 20
+fill 200 via 30-batches -> fill failed 429 at remaining 20
+six batches of 30 (180) statuses: 201,201,201,201,201,201
+then n=20 (P+n=200) -> 429
+then urgent 5 -> 400
+## G4 order (paused; normal 8 + urgent 4 + urgent 4, then resume), pattern by seq
+pattern: UUUUNUUUUNNNNNNN

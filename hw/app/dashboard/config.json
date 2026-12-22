@@ -1,0 +1,11 @@
+{
+  "track": "A",
+  "title": "SiteGate · hardhat detection",
+  "tag": "hw-40a-jfk4by",
+  "nonce": "jfk4byxdle53",
+  "examinee": "40a",
+  "metric_label": "val mAP50",
+  "eval_total": 82,
+  "port": 19040,
+  "web_default_url": "http://127.0.0.1:3430"
+}

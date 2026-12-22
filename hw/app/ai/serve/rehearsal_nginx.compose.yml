@@ -1,0 +1,11 @@
+# Rehearsal only (no GPU): NGINX in Docker in front of CPU server.py processes that run on the HOST.
+#   RUN=<abs dir with nginx.conf, key.inc, logs/>  docker compose -p sg40a-gpu -f serve/rehearsal_nginx.compose.yml up -d
+# host port 18080 -> container 8080. The real run uses a native NGINX on 127.0.0.1:8080 (launch_2gpu.sh), not this file.
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    command: ["nginx", "-g", "daemon off;", "-c", "/rehearsal/nginx.conf"]
+    ports: ["18080:8080"]
+    volumes:
+      - ${RUN:?set RUN}:/rehearsal
+    extra_hosts: ["host.docker.internal:host-gateway"]

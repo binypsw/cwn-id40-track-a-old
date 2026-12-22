@@ -1,0 +1,7 @@
+node_modules/
+.state/
+.mock/
+out/
+*.webm
+*.state.json
+vast_state*.json

@@ -1,0 +1,34 @@
+# secrets / env
+.env
+.env.*
+!.env.example
+_private/
+
+# node / next
+node_modules/
+.next/
+out/
+
+# data and weights
+hidden_eval/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+runs/
+
+# logs
+logs/*
+!logs/.gitkeep
+hw/app/logs/*
+!hw/app/logs/.gitkeep
+*.log
+
+# python / os
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# evidence logs of the GPU run MUST be committed (they match *.log above)
+!hw/results/serving/*.log

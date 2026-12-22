@@ -1,0 +1,210 @@
+(stack was already running: startup time not measured; use UP=1 for NFR-06)
+ Image sg40a-e2e:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 586B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 535B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for mcr.microsoft.com/playwright:v1.49.1-jammy
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM mcr.microsoft.com/playwright:v1.49.1-jammy@sha256:019b822658965bf5f6d509472802797554360f2940e677b2afb0f17748d0d0e3
+#5 resolve mcr.microsoft.com/playwright:v1.49.1-jammy@sha256:019b822658965bf5f6d509472802797554360f2940e677b2afb0f17748d0d0e3 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 34B done
+#6 DONE 0.0s
+
+#7 [3/5] WORKDIR /app
+#7 CACHED
+
+#8 [4/5] COPY package.json ./
+#8 CACHED
+
+#9 [2/5] RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg gifsicle && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [5/5] RUN npm install --no-audit --no-fund
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:076bb81dbfe44eff04f2b1fad3d18726f71628baa0c122acfdf58f4ab1712e88 done
+#11 exporting config sha256:3dec317b8bc99926b31198da549b54a9eb825c6e69ff2ec7e45ed27a9544e16d done
+#11 exporting attestation manifest sha256:156cfa3e6082a4304b090121cacbff85c70e2fcf990f0b8abec9e794611e29d3 0.0s done
+#11 exporting manifest list sha256:7c2a9fcc6d37fb9928be99bfbefd26a7653f8242d409595d5ca259e427bf1035
+#11 exporting manifest list sha256:7c2a9fcc6d37fb9928be99bfbefd26a7653f8242d409595d5ca259e427bf1035 0.0s done
+#11 naming to docker.io/library/sg40a-e2e:latest done
+#11 unpacking to docker.io/library/sg40a-e2e:latest 0.0s done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image sg40a-e2e:latest Built 
+== phase 1: main (main)
+ Container sg40a-e2e-run-4cf463ce7bad Creating 
+ Container sg40a-e2e-run-4cf463ce7bad Created 
+
+Running 123 tests using 1 worker
+
+  ✓  1 01-auth-misc.spec.ts:7:5 › TC-AUTH-1 four accounts can log in (FR-01, V1) (1.1s)
+  ✓  2 01-auth-misc.spec.ts:20:5 › TC-AUTH-2 wrong password is rejected with login-error (FR-01) (405ms)
+  ✓  3 01-auth-misc.spec.ts:28:5 › TC-AUTH-3 unknown user and empty credentials are rejected (FR-01) (446ms)
+  ✓  4 01-auth-misc.spec.ts:38:5 › TC-AUTH-4 logout ends the session (FR-01, FR-02) (502ms)
+  ✓  5 01-auth-misc.spec.ts:49:5 › TC-HEALTH-1 /api/health answers 200 {"status":"ok"} (FR-18, NFR-06) (164ms)
+  ✓  6 01-auth-misc.spec.ts:59:5 › TC-STAMP-1 build-stamp on every page: tag, mode, commit, UTC time (FR-16) (837ms)
+  ✓  7 01-auth-misc.spec.ts:77:5 › TC-API-1 test API needs a valid X-Test-Key on both endpoints; rejected calls change nothing (FR-17) (3.4s)
+  ✓  8 01-auth-misc.spec.ts:107:5 › TC-NGINX-1 NGINX refuses /detect without or with a wrong Bearer key (FR-08, NFR-07; replaces manual TC-MAN-3) (3.1s)
+  ✓  9 01-auth-misc.spec.ts:124:5 › TC-API-2 reset clears items and restarts seq at 1; users survive (FR-17) (1.5s)
+  ✓  10 01-auth-misc.spec.ts:141:5 › TC-OK-1 an ordinary item gets OK (V1, FR-10) (2.3s)
+  ✓  11 02-rules.spec.ts:34:7 › TC-R1-1 R1 NH=0 -> OK (2.4s)
+  ✓  12 02-rules.spec.ts:34:7 › TC-R1-2 R1 NH=1 -> ALERT (2.3s)
+  ✓  13 02-rules.spec.ts:34:7 › TC-R1-3 R1 NH=2 -> ALERT (2.4s)
+  ✓  14 02-rules.spec.ts:34:7 › TC-R2-1 R2 NM=0 -> OK (2.4s)
+  ✓  15 02-rules.spec.ts:34:7 › TC-R2-2 R2 NM=1 -> WARN (2.4s)
+  ✓  16 02-rules.spec.ts:34:7 › TC-R2-3 R2 NM=2 -> ALERT (2.4s)
+  ✓  17 02-rules.spec.ts:34:7 › TC-R2-4 R2 NM=3 -> ALERT (2.4s)
+  ✓  18 02-rules.spec.ts:34:7 › TC-R3-1 R3 P=4 NV=1 (25%) -> WARN (2.4s)
+  ✓  19 02-rules.spec.ts:34:7 › TC-R3-2 R3 P=4 NV=2 (50% exactly) -> WARN (2.4s)
+  ✓  20 02-rules.spec.ts:34:7 › TC-R3-3 R3 P=4 NV=3 (75%) -> ALERT (2.4s)
+  ✓  21 02-rules.spec.ts:34:7 › TC-R3-4 R3 P=3 NV=1 (33%) -> WARN (2.4s)
+  ✓  22 02-rules.spec.ts:34:7 › TC-R3-5 R3 P=3 NV=2 (66%) -> ALERT (2.4s)
+  ✓  23 02-rules.spec.ts:34:7 › TC-R3-6 R3 P=1 NV=1 (100%) -> ALERT (2.4s)
+  ✓  24 02-rules.spec.ts:34:7 › TC-R4-1 R4 P=0 -> INVALID (2.4s)
+  ✓  25 02-rules.spec.ts:34:7 › TC-R4-2 R4 P=1 -> OK (2.4s)
+  ✓  26 02-rules.spec.ts:34:7 › TC-R4-3 R4 P=2 -> OK (2.4s)
+  ✓  27 02-rules.spec.ts:34:7 › TC-R4-4 R4 P=15 -> OK (2.4s)
+  ✓  28 02-rules.spec.ts:34:7 › TC-R4-5 R4 P=16 -> INVALID (2.4s)
+  ✓  29 02-rules.spec.ts:34:7 › TC-R4-6 R4 P=17 -> INVALID (2.4s)
+  ✓  30 02-rules.spec.ts:34:7 › TC-PRI-1 G7 INVALID beats ALERT (2.4s)
+  ✓  31 02-rules.spec.ts:34:7 › TC-PRI-2 G7 ALERT beats WARN (2.4s)
+  ✓  32 02-rules.spec.ts:34:7 › TC-PRI-3 G7 P=0 beats NH (2.4s)
+  ✓  33 02-rules.spec.ts:34:7 › TC-PRI-4 G7 NM=1 (WARN) and NV=1 of 4 (WARN) together stay WARN (REQUIREMENTS G7 example p4_nm1_nv1) (2.3s)
+  ✓  34 02-rules.spec.ts:34:7 › TC-PRI-5 G7 R1 ALERT (NH=1) beats R2 WARN (NM=1) (2.3s)
+  ✓  35 02-rules.spec.ts:34:7 › TC-MOCK-1 mock: malformed file name -> p3_nh0_nm0_nv0 -> OK (2.4s)
+  ✓  36 02-rules.spec.ts:34:7 › TC-MOCK-2 mock: suffix after the pattern is ignored (NM=1 WARN, NV 4/6 ALERT) (2.3s)
+  ✓  37 02-rules.spec.ts:43:5 › TC-MOCK-3 a PNG upload is classified the same way (G2, FR-19) (2.3s)
+  ✓  38 03-batch.spec.ts:24:5 › TC-G1-1 empty batch (0 files) is rejected (G1, FR-04) (500ms)
+  ✓  39 03-batch.spec.ts:30:5 › TC-G1-2 batch of 1 is accepted (G1, FR-03) (2.3s)
+TC-G1-3 wall time 3.0 s
+  ✓  40 03-batch.spec.ts:35:5 › TC-G1-3 batch of 30 is accepted and all 30 reach a final state within 60 s (<= 60 s, timer starts at submit) (G1, NFR-05, V1) (3.4s)
+  ✓  41 03-batch.spec.ts:50:5 › TC-G1-4 batch of 31 is rejected as a whole (G1, FR-04) (570ms)
+  ✓  42 03-batch.spec.ts:54:5 › TC-G2-1 image of exactly 5 MiB is accepted (G2) (2.8s)
+  ✓  43 03-batch.spec.ts:59:5 › TC-G2-2 image of 5 MiB - 1 byte is accepted (G2) (2.7s)
+  ✓  44 03-batch.spec.ts:64:5 › TC-G2-3 image of 5 MiB + 1 byte is rejected (G2) (957ms)
+  ✓  45 03-batch.spec.ts:68:5 › TC-G2-4 one .gif among 5 good files rejects the whole batch (G2, FR-04) (595ms)
+  ✓  46 03-batch.spec.ts:72:5 › TC-G2-5 a .png image is accepted (G2) (2.4s)
+  ✓  47 03-batch.spec.ts:77:5 › TC-G2-6 a .jpg name with GIF bytes is rejected (G2 magic bytes) (586ms)
+  ✓  48 03-batch.spec.ts:81:5 › TC-G2-7 one oversized file among good ones rejects the whole batch (G2) (1.0s)
+  ✓  49 03-batch.spec.ts:85:5 › TC-G3-1 urgent batch of 4 is accepted, data-urgent=true (G3) (2.4s)
+  ✓  50 03-batch.spec.ts:91:5 › TC-G3-2 urgent batch of 5 is accepted (G3) (2.4s)
+  ✓  51 03-batch.spec.ts:97:5 › TC-G3-3 urgent batch of 6 is rejected as a whole (G3) (607ms)
+  ✓  52 03-batch.spec.ts:101:5 › TC-G3-4 normal batch of 6 is accepted, data-urgent=false (G3) (2.3s)
+  ✓  53 03-batch.spec.ts:107:5 › TC-STORE-1 accepted items are stored QUEUED with unit/urgent, no seq until picked (FR-06, FR-07) (2.6s)
+  ✓  54 03-batch.spec.ts:132:5 › TC-G1-5 the submission API itself rejects every invalid batch and stores nothing, also when rows already exist (G1-G3, FR-04) (890ms)
+  ✓  55 03-batch.spec.ts:152:5 › TC-G2-8 two valid 3 MiB images in one batch (6 MiB in total) are accepted: the 5 MiB limit is per image (G2) (2.9s)
+  ✓  56 03-batch.spec.ts:158:5 › TC-G3-5 urgent batch of 0 is rejected (G3 lower bound, G1) (152ms)
+  ✓  57 03-batch.spec.ts:164:5 › TC-G3-6 urgent batch of 1 is accepted, data-urgent=true (G3 lower bound) (2.4s)
+  ✓  58 04-queue.spec.ts:14:5 › TC-G4-1 paused: 10 normal + 5 + 5 urgent, then resume: <=4 urgent in a row, all urgent before 3rd normal (G4, V9) (2.3s)
+  ✓  59 04-queue.spec.ts:38:5 › TC-G4-2 4 urgent in a row while normal waits -> next must be normal (G4) (2.3s)
+  ✓  60 04-queue.spec.ts:51:5 › TC-G4-3 3 urgent in a row with normal waiting -> next may be urgent (G4) (2.3s)
+  ✓  61 04-queue.spec.ts:63:5 › TC-G4-4 no normal waiting: urgent items may follow each other without limit (G4) (2.3s)
+  ✓  62 04-queue.spec.ts:74:5 › TC-G4-5 same group is picked in received order (G4) (2.3s)
+  ✓  63 04-queue.spec.ts:88:5 › TC-G4-6 seq starts at 1, +1 each, no gaps or duplicates; reset restarts at 1 (FR-07, FR-17) (4.1s)
+  ✓  64 04-queue.spec.ts:100:5 › TC-G5-1 fail2: two failures then success -> ALERT (the fail2 file is p5_nh1), attempts=3, exactly 3 upstream calls (G5, V10) (3.8s)
+  ✓  65 04-queue.spec.ts:113:5 › TC-G5-2 poison: 3 failures -> ERROR, attempts stays 3, no 4th try (G5, V10) (6.4s)
+  ✓  66 04-queue.spec.ts:129:5 › TC-G5-3 a poison item does not drag the rest of its batch down (G5, V10) (2.2s)
+  ✓  67 04-queue.spec.ts:139:5 › TC-G5-4 an ERROR item can be submitted again as a new item (FR-20) (4.4s)
+  ✓  68 04-queue.spec.ts:172:5 › TC-G6-1 P+n = 199 is accepted (G6, FR-05) (785ms)
+  ✓  69 04-queue.spec.ts:180:5 › TC-G6-2 P+n = 200 is accepted (G6) (726ms)
+  ✓  70 04-queue.spec.ts:188:5 › TC-G6-3 P+n = 201 -> 429 with Retry-After: 60, nothing stored (G6) (780ms)
+  ✓  71 04-queue.spec.ts:201:5 › TC-G6-4 P=180, n=30 (210) -> 429 Retry-After: 120 (G6) (700ms)
+  ✓  72 04-queue.spec.ts:211:5 › TC-G6-5 urgent batch is accepted even at P=200 (G6, G3) (795ms)
+  ✓  73 04-queue.spec.ts:217:5 › TC-G6-6 pending urgent items are not counted in P: 199 normal + 5 urgent -> 1 normal is accepted (200), the next is 429 (G6) (772ms)
+  ✓  74 04-queue.spec.ts:234:5 › TC-G6-9 concurrent submissions at P=199: exactly one 1-item batch is accepted, the others get 429 (G6, FR-05) (3.1s)
+  ✓  75 04-queue.spec.ts:245:5 › TC-G6-7 Retry-After formula: P+n=208 -> 60, 209 -> 120 (G6) (3.1s)
+  ✓  76 04-queue.spec.ts:260:5 › TC-G6-8 after the queue drains, normal batches are accepted again (G6, FR-05) (8.6s)
+  ✓  77 04-queue.spec.ts:271:5 › TC-TEL-1 telemetry-pending counts only normal QUEUED+PROCESSING items; admin only (FR-15) (2.4s)
+  ✓  78 04-queue.spec.ts:283:5 › TC-RES-1 /results lists >= 300 rows on one page, newest on top (FR-11) (10.9s)
+  ✓  79 04-queue.spec.ts:305:5 › TC-RES-2 a later batch appears above an earlier one (FR-11) (1.3s)
+  ✓  80 05-override.spec.ts:29:5 › TC-G8-1 reason of 9 characters is rejected, status unchanged (G8, FR-12, V12) (1.6s)
+  ✓  81 05-override.spec.ts:37:5 › TC-G8-2 reason of exactly 10 characters is accepted; original status kept (G8, FR-12) (1.2s)
+  ✓  82 05-override.spec.ts:45:5 › TC-G8-3 reason of 11 characters is accepted (G8) (1.2s)
+  ✓  83 05-override.spec.ts:51:5 › TC-G8-4 Thai reason of 9 code points is rejected (G8 Unicode count) (1.3s)
+  ✓  84 05-override.spec.ts:58:5 › TC-G8-5 Thai reason of 10 code points is accepted (G8 Unicode count) (1.3s)
+  ✓  85 05-override.spec.ts:64:5 › TC-G8-6 8 characters padded with spaces is rejected: trim before counting (G8) (1.3s)
+  ✓  86 05-override.spec.ts:71:5 › TC-G8-7 two overrides: original_status is still the first model result (G8, FR-12) (1.8s)
+  ✓  87 05-override.spec.ts:86:5 › TC-G8-8 only reviewer may override: staff1, admin1, anonymous get 403/401 and nothing changes (G8, G12, V12) (1.4s)
+  ✓  88 05-override.spec.ts:102:5 › TC-G8-9 override-open is shown on finished items to reviewer, never to staff (G8, G12) (1.5s)
+  ✓  89 05-override.spec.ts:114:5 › TC-G8-10 reason "12345678😀" is 9 code points (10 UTF-16 units) and is rejected (G8 code-point count) (1.2s)
+  ✓  90 05-override.spec.ts:121:5 › TC-G8-11 reason "123456789😀" is 10 code points and is accepted (G8 code-point count) (1.2s)
+  ✓  91 06-report.spec.ts:35:5 › TC-G9-1 rate = OK/(OK+WARN+ALERT), INVALID/ERROR in total only: 7 OK 1 WARN 1 ALERT 1 INVALID 1 ERROR -> 77.8 (G9, FR-13) (1.3s)
+  ✓  92 06-report.spec.ts:42:5 › TC-G9-2 only INVALID and ERROR -> ok_rate NA, total 7, not red (G9, G11) (1.3s)
+  ✓  93 06-report.spec.ts:49:5 › TC-G9-3 INVALID and ERROR are not counted: 8 OK 5 INVALID 2 ERROR -> 100.0 (G9) (1.6s)
+  ✓  94 06-report.spec.ts:56:5 › TC-G9-4 report follows overrides: 5 OK 5 ALERT = 50.0 red -> override 4 ALERT to OK -> 90.0 (G9, V13) (3.8s)
+  ✓  95 06-report.spec.ts:67:5 › TC-G9-5 day boundary in Asia/Bangkok: 23:59:59+07 and 00:00:00+07 fall on different days (G9) (1.3s)
+  ✓  96 06-report.spec.ts:95:5 › TC-G9-6 rounding: 1 OK of 3 -> 33.3 (G9) (799ms)
+  ✓  97 06-report.spec.ts:102:5 › TC-G9-7 half-up rounding: 1 OK of 16 = 6.25 -> 6.3 (G9) (1.1s)
+  ✓  98 06-report.spec.ts:109:5 › TC-G9-8 report-date defaults to today in Asia/Bangkok (FR-13) (430ms)
+  ✓  99 06-report.spec.ts:121:5 › TC-G9-9 one report-row per unit (U1 and U2), each with its own counts (FR-13) (793ms)
+  ✓  100 06-report.spec.ts:130:5 › TC-G10-1 rate 89.0 (89 OK + 11 ALERT) is red (G10) (3.9s)
+  ✓  101 06-report.spec.ts:137:5 › TC-G10-2 rate exactly 90.0 (9 OK + 1 ALERT) is NOT red (G10, V13) (788ms)
+  ✓  102 06-report.spec.ts:144:5 › TC-G10-3 rate above the line 90.9 (10 OK + 1 WARN) is not red (G10) (732ms)
+  ✓  103 06-report.spec.ts:151:5 › TC-G10-4 rate just below the line 88.9 (8 OK + 1 ALERT) is red (G10) (696ms)
+  ✓  104 06-report.spec.ts:164:5 › TC-G11-1 CSV export has the exact header columns (G11, FR-14) (728ms)
+  ✓  105 06-report.spec.ts:173:5 › TC-G11-2 CSV numbers equal the report-row numbers, NA when no denominator (G11, V13) (1.6s)
+  ✓  106 06-report.spec.ts:195:5 › TC-G11-3 CSV endpoint is reviewer-only (G11, G12) (2.9s)
+  ✓  107 06-report.spec.ts:207:5 › TC-G10-5 rate 89.9 (89 OK + 10 WARN) is red (G10 line - 0.1) (4.0s)
+  ✓  108 06-report.spec.ts:214:5 › TC-G10-6 rate 90.1 (91 OK + 10 WARN) is not red (G10 line + 0.1) (3.9s)
+  ✓  109 06-report.spec.ts:221:5 › TC-G10-7 the rounded rate is compared, not the raw one: 188 OK of 209 valid = 89.952 -> 90.0 -> not red (G9, G10, US-16; DESIGN 11) (8.0s)
+  ✓  110 06-report.spec.ts:230:5 › TC-G11-4 CSV for a selected date: only that date, per unit, exact values (G11, FR-14) (1.0s)
+  ✓  111 07-rbac-failover.spec.ts:22:5 › TC-G12-1 staff2 does not see U1 items in /results (G12, NFR-12, V14) (765ms)
+  ✓  112 07-rbac-failover.spec.ts:31:5 › TC-G12-2 staff1 sees only U1 through the API as well (G12, NFR-12) (3.1s)
+  ✓  113 07-rbac-failover.spec.ts:39:5 › TC-G12-3 admin1 cannot use /submit /results /report and cannot submit (G12, V14) (501ms)
+  ✓  114 07-rbac-failover.spec.ts:48:5 › TC-G12-4 staff1 cannot open /telemetry or /report (G12, V14) (429ms)
+  ✓  115 07-rbac-failover.spec.ts:56:5 › TC-G12-5 reviewer1 sees U1 and U2 rows with override-open (G12) (1.0s)
+  ✓  116 07-rbac-failover.spec.ts:65:5 › TC-G12-6 reviewer1 cannot submit work (G12, FR-03) (403ms)
+  ✓  117 07-rbac-failover.spec.ts:72:5 › TC-G12-7 anonymous visitors are sent to /login and get 401 from the API (G12, FR-02) (295ms)
+  ✓  118 07-rbac-failover.spec.ts:79:5 › TC-G12-8 admin1 sees /telemetry (FR-15, G12) (331ms)
+  ✓  119 07-rbac-failover.spec.ts:88:5 › TC-G12-9 staff1 and staff2 see only their own unit in the UI and the API, both directions, with both units seeded (G12, NFR-12) (1.3s)
+  ✓  120 07-rbac-failover.spec.ts:106:5 › TC-G12-10 reviewer1 and staff2 cannot open the /telemetry page (G12, V14) (560ms)
+  ✓  121 07-rbac-failover.spec.ts:114:5 › TC-G12-11 staff cannot submit for another unit: a spoofed unit field is ignored, the item stays in the staff unit (G12, FR-02) (429ms)
+  ✓  122 07-rbac-failover.spec.ts:128:5 › TC-FO-1 30 items use both upstreams: 2 upstream-rows with count>0, 2 addresses in nginx log (V15, FR-08, FR-15) (1.9s)
+  ✓  123 07-rbac-failover.spec.ts:152:5 › TC-NFR8-1 every request_id in results appears exactly once in nginx_access.log; ids unique, upstream matches; retries add one line each (NFR-08, FR-08) (2.1s)
+
+  Slow test file: 04-queue.spec.ts (1.1m)
+  Slow test file: 02-rules.spec.ts (1.1m)
+  Slow test file: 06-report.spec.ts (40.7s)
+  Slow test file: 03-batch.spec.ts (34.4s)
+  Consider splitting slow test files to speed up parallel execution
+  123 passed (4.2m)
+== phase 2: failover (stop mock-ai-1, wait 10 s)
+ Container sg40a-e2e-run-feaf3507fd35 Creating 
+ Container sg40a-e2e-run-feaf3507fd35 Created 
+
+Running 1 test using 1 worker
+
+  ✓  1 07-rbac-failover.spec.ts:177:5 › TC-FO-2 @failover mock-ai-1 stopped: 20 items all finish non-ERROR, its upstream-row is down (V16) (2.6s)
+
+  1 passed (3.3s)
+== gifs
+ Container sg40a-e2e-run-0090b1f37fde Creating 
+ Container sg40a-e2e-run-0090b1f37fde Created 
+Error writing trailer of /gif/TC-HEALTH-1.gif: Invalid argument
+Error writing trailer of /gif/TC-G3-5.gif: Invalid argument
+TC-NFR8-1	59051
+TC-FO-2	181637
+GIFS 124 TOTAL_BYTES 9972497 (9.5 MiB) -> /gif
+== summary
+ Container sg40a-e2e-run-6b332950e66a Creating 
+ Container sg40a-e2e-run-6b332950e66a Created 
+TOTAL 124 PASS 124 FAIL 0
+EXIT 0
