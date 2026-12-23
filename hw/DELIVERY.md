@@ -12,7 +12,7 @@
 | คุณภาพโมเดล (ชุดวัดผลลับ 82 ภาพ) | **ยังไม่ทราบ** (เฉลยอยู่กับผู้สอน) · มีไฟล์ predictions ครบ 82 บรรทัดต่อไฟล์ ผ่านตัวตรวจ K7/K8/K9 ที่เขียนเองและรันซ้ำแล้ว | `results/quality/` |
 | ความจุ Serving (SLO p95 ≤ 500 ms · error < 1%) | c1 = **16** · c2 = **32** · c3 = **16** · อัตราส่วน c2÷c1 = 2.00 · c3÷c2 = 0.50 | `results/serving/SERVING.md` · `summary.json` |
 | Failover (8 ผู้ใช้ · หยุด GPU 1 ที่วินาที 30.095) | error [0,30)=0 · [30,40)=0 · [40,90)=0 → **ผ่าน** | `results/serving/failover_timeline.json` · `SERVING.md` ข้อ 4 |
-| ค่าเช่า GPU | **$1.22** (instance 67364067 · ตามหน้า Billing) · ยังไม่มี `vast_billing.csv` | `results/cost.md` |
+| ค่าเช่า GPU | **$1.22** (instance 67364067 · ผลรวม `vast_billing.csv` = $1.217 · push แล้วที่ `evidence-live`) | `results/cost.md` |
 | ความต่อเนื่องของหลักฐาน | **มีช่องว่าง heartbeat 7 ชม. 54 นาที** (18:46:46Z → 02:41:01Z) · ดูข้อ 5 | ข้อ 5 |
 | ทีม AI (`dag-planner` + `agent-team`) | **ไม่ได้รัน** · ไม่มี ledger / REPORT.md / gantt-actual | ข้อ 5.6 |
 
@@ -138,7 +138,7 @@ c2 ÷ c1 = 2.00 · c3 ÷ c2 = 0.50 · Failover: 8 ผู้ใช้ · error 0/
 | รายการ | สถานะ |
 |---|---|
 | คุณภาพโมเดลบนชุดวัดผลลับ (F1 · status_agreement) | ยังไม่ทราบ (ไม่มีเฉลย) |
-| `vast_billing.csv` และการเทียบ K12 (ต่าง ≤ 1%) | **ยังไม่ได้รัน** (ต้อง export หลังลบเครื่อง 1–24 ชม.) |
+| `vast_billing.csv` และการเทียบ K12 (ต่าง ≤ 1%) | export แล้ว: ผลรวม CSV $1.217 ≈ cost.md $1.22 (ต่าง 0.25%) · ผู้ตรวจยังไม่ได้ตรวจ |
 | ตรวจ heartbeat ซ้ำ (K1 hash chain · K3 · การลดลงของหน่วยความจำ GPU 1 ตอน failover · sha256 ของไฟล์ใน heartbeat) | **ยังไม่ได้รัน** ในรอบนี้ |
 | ตรวจเฟรม timelapse (K15) · `train.mp4` · `eval.mp4` | ยังไม่ได้ตรวจ (อยู่บน `evidence-live`) |
 | การ push `evidence-live` ปิดงาน · ลบ fine-grained token · tag `hw-final` · Release `hw-final` (`best.pt` `baseline.pt`) | **ยังไม่ได้รัน** · ห้ามนำ `*.pt` เข้า repo (`.gitignore`) · sha256: `best.pt` `dcb1f3a3…9d146` · `baseline.pt` `84dad800…5c60` (`model-card.json`) |
