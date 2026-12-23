@@ -1,0 +1,24 @@
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+torch 2.5.1+cu124 cuda available: True devices: 2
+0 NVIDIA GeForce RTX 3090
+1 NVIDIA GeForce RTX 3090
+ultralytics 8.4.253
+index, uuid, name, memory.total [MiB]
+0, GPU-d0243f7f-84b0-04b3-f6cc-c5a3c9abdc4b, NVIDIA GeForce RTX 3090, 24576 MiB
+1, GPU-5f94c113-fca4-6659-914b-7f461bac2096, NVIDIA GeForce RTX 3090, 24576 MiB
+nginx version: nginx/1.18.0 (Ubuntu)
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11s.pt to 'yolo11s.pt': 41% ━━━━━─────── 7.7/18.4MB 77.0MB/s 0.1s<0.1s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11s.pt to 'yolo11s.pt': 99% ━━━━━━━━━━━╸ 18.4/18.4MB 107.2MB/s 0.2s<0.0s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11s.pt to 'yolo11s.pt': 100% ━━━━━━━━━━━━ 18.4MB 92.0MB/s 0.2s
+metrics self-test ok
+setup OK
+train: 2605 images (expected 2605)
+valid: 114 images (expected 114)
+test: 82 images (expected 82)
+train=2605 val=114 nh_pos_val=37 train_val_sha_overlap=0 -> /root/hw/results/train
+split items: 2719 | hidden manifest rows: 82 | overlap with hidden: 0
+SETUP_DONE

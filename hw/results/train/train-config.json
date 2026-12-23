@@ -1,0 +1,13 @@
+{
+  "tag": "hw-40a-jfk4by",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 2387194638,
+  "epochs": 12,
+  "batch_size": 32,
+  "learning_rate": 0.000714,
+  "image_size": 640,
+  "gpus": 1,
+  "conf_threshold": 0.1,
+  "selected_checkpoint": "best.pt"
+}

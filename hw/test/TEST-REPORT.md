@@ -1,6 +1,6 @@
 # Test Report · SiteGate (แทร็ก A · ข้อ 7) · ระยะ D4
 
-> **หมายเหตุ 2026-12-22 (หลัง D3):** รายงานนี้บันทึกผลของชุด **107 TC (แผน rev 1)** ซึ่งรันก่อนการตรวจไขว้ · แผน rev 2 มี 124 TC Playwright + สคริปต์โฮสต์ 7 → ผลของชุดใหม่อยู่ใน [PLAN-REVIEW.md](PLAN-REVIEW.md) §6 และ `evidence/codex-review/` · ตัวเลขด้านล่างจึงเป็นของชุดเดิม ไม่ใช่ชุดปัจจุบัน (ยังไม่ได้เขียนรายงานชุด rev 2 ใหม่ทั้งฉบับ)
+> **อัปเดต 2026-12-23 (รัน rev.2):** รันชุด **124 TC (แผน rev 2)** บน `BUG_MODE=0` ครบแล้ว: **TOTAL 124 · PASS 124 · FAIL 0** (main 123 + failover 1; ไฟล์ `e2e/out/summary-main.tsv`, `evidence/normal-run/run-rev2-main.log`; NFR-06 เริ่มระบบ 13 วินาที) · ตารางรายข้อใน §2 ด้านล่างและตัวเลข 107 ที่ยังเหลือในรายงานฉบับนี้เป็นของรอบ rev.1 (ยังไม่ได้เขียนตารางรายข้อ rev.2 ใหม่) ส่วนผลรายข้อ rev.2 ดู `e2e/out/summary-main.tsv`
 
 tag `hw-40a-jfk4by` · แผน: [TEST-PLAN.md](TEST-PLAN.md) · สคริปต์: [`e2e/`](e2e/) · คำสั่งเดียว: `bash hw/test/e2e/run.sh`
 
@@ -10,9 +10,9 @@ tag `hw-40a-jfk4by` · แผน: [TEST-PLAN.md](TEST-PLAN.md) · สคริ�
 |---|---|
 | เว็บ | โหมด mock `BUG_MODE=0` · stack `sg40a` พอร์ต 3440 · Docker Desktop |
 | เครื่องมือ | Playwright 1.49.1 + Chromium ใน container `sg40a-e2e` (ฐาน `mcr.microsoft.com/playwright:v1.49.1-jammy`) |
-| TC อัตโนมัติที่รัน | **107** (TOTAL 107 PASS 107 FAIL 0) |
-| ผ่าน / ไม่ผ่าน | **107 / 0** |
-| GIF หลักฐาน | **107** ไฟล์ · รวม 7.6 MiB · ใหญ่สุด 301 KiB (`hw/evidence/gif/TC-<id>.gif`) |
+| TC อัตโนมัติที่รัน | **124** (TOTAL 124 PASS 124 FAIL 0 · รัน rev.2 2026-12-23) · [rev.1: 107/107] |
+| ผ่าน / ไม่ผ่าน | **124 / 0** |
+| GIF หลักฐาน | **124** ไฟล์ · รวม 9.1 MiB (rev.1: 107 ไฟล์ 7.6 MiB) (`hw/evidence/gif/TC-<id>.gif`) |
 | ชุด 30 รายการ (TC-G1-3, NFR-05) | TC-G1-3 wall time 3.6 s |
 
 TC นอกชุดอัตโนมัติ (TC-MAN-1…3, TC-BUG-1) **ไม่ได้รันในรายงานนี้** — TC-BUG-1 ทำในขั้น D5 (`BUG-HUNT.md`) · TC-MAN-* ยังไม่ได้ทำ

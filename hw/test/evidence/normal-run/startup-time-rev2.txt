@@ -1,0 +1,1 @@
+NFR-06 startup: first healthy answer 13 s after compose up (limit 600 s)

@@ -1,0 +1,92 @@
+=== PHASE load 2026-12-22T18:30:17Z
+nginx: the configuration file /root/run/nginx.live.conf syntax is ok
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+nginx: configuration file /root/run/nginx.live.conf test is successful
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+mode=c1 up: NGINX :8080 -> 127.0.0.1 ports 8101
+c1 n=1 {'requests': 2169, 'error_rate_pct': 0.0, 'throughput_rps': 36.15, 'p95_ms': 30.0} pass=True
+c1 n=2 {'requests': 3278, 'error_rate_pct': 0.0, 'throughput_rps': 54.633, 'p95_ms': 39.0} pass=True
+c1 n=4 {'requests': 3222, 'error_rate_pct': 0.0, 'throughput_rps': 53.7, 'p95_ms': 78.0} pass=True
+c1 n=8 {'requests': 3222, 'error_rate_pct': 0.0, 'throughput_rps': 53.7, 'p95_ms': 156.0} pass=True
+c1 n=16 {'requests': 3208, 'error_rate_pct': 0.0, 'throughput_rps': 53.467, 'p95_ms': 310.0} pass=True
+c1 n=32 {'requests': 3195, 'error_rate_pct': 0.0, 'throughput_rps': 53.25, 'p95_ms': 612.0} pass=False
+c1 n=48 {'requests': 3172, 'error_rate_pct': 0.0, 'throughput_rps': 52.867, 'p95_ms': 924.0} pass=False
+{
+  "capacity": 16,
+  "levels": [
+    {
+      "n": 1,
+      "run": 1,
+      "requests": 2169,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 36.15,
+      "p95_ms": 30.0,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "run": 1,
+      "requests": 3278,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 54.633,
+      "p95_ms": 39.0,
+      "pass": true
+    },
+    {
+      "n": 4,
+      "run": 1,
+      "requests": 3222,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 53.7,
+      "p95_ms": 78.0,
+      "pass": true
+    },
+    {
+      "n": 8,
+      "run": 1,
+      "requests": 3222,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 53.7,
+      "p95_ms": 156.0,
+      "pass": true
+    },
+    {
+      "n": 16,
+      "run": 1,
+      "requests": 3208,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 53.467,
+      "p95_ms": 310.0,
+      "pass": true
+    },
+    {
+      "n": 32,
+      "run": 1,
+      "requests": 3195,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 53.25,
+      "p95_ms": 612.0,
+      "pass": false
+    },
+    {
+      "n": 48,
+      "run": 1,
+      "requests": 3172,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 52.867,
+      "p95_ms": 924.0,
+      "pass": false
+    }
+  ]
+}
+nginx: the configuration file /root/run/nginx.live.conf syntax is ok
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+nginx: configuration file /root/run/nginx.live.conf test is successful
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+mode=c2 up: NGINX :8080 -> 127.0.0.1 ports 8101
+c2 n=1 {'requests': 1469, 'error_rate_pct': 0.0, 'throughput_rps': 24.483, 'p95_ms': 44.0} pass=True
+c2 n=2 {'requests': 2699, 'error_rate_pct': 0.0, 'throughput_rps': 44.983, 'p95_ms': 52.0} pass=True
+c2 n=4 {'requests': 4340, 'error_rate_pct': 0.0, 'throughput_rps': 72.333, 'p95_ms': 61.0} pass=True
+c2 n=8 {'requests': 4919, 'error_rate_pct': 0.0, 'throughput_rps': 81.983, 'p95_ms': 119.0} pass=True
+c2 n=16 {'requests': 6196, 'error_rate_pct': 0.0, 'throughput_rps': 103.267, 'p95_ms': 192.0} pass=True
+c2 n=32 {'requests': 6664, 'error_rate_pct': 0.0, 'throughput_rps': 111.067, 'p95_ms': 444.0} pass=True

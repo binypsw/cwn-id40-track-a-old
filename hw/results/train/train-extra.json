@@ -1,0 +1,14 @@
+{
+  "epochs_requested": 12,
+  "epochs_completed": 12,
+  "stopped_early_by_guard": false,
+  "baseline_ckpt_epoch_index": 2,
+  "baseline_ok": true,
+  "optimizer": "AdamW",
+  "nbs": 32,
+  "max_minutes": 55.0,
+  "device": "0",
+  "subset": null,
+  "val_subset": null,
+  "finished_utc": "2026-12-22T17:39:12.263Z"
+}

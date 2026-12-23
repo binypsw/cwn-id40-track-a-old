@@ -1,0 +1,82 @@
+=== PHASE failover 2026-12-22T18:25:13Z
+nginx: the configuration file /root/run/nginx.live.conf syntax is ok
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+nginx: configuration file /root/run/nginx.live.conf test is successful
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+mode=c3 up: NGINX :8080 -> 127.0.0.1 ports 8101 8102 8103 8104 8201 8202 8203 8204
+killed [15568, 15569, 15570, 15571]
+{
+  "n_users": 8,
+  "errors_0_30": 0,
+  "errors_30_40": 0,
+  "errors_40_90": 0,
+  "pass": true
+}
+c1 n=  1 requests=2135 err=0.00% p95=30 thr=35.583 pass=True
+c1 n=  2 requests=2737 err=0.00% p95=60 thr=45.617 pass=True
+c1 n=  4 requests=2771 err=0.00% p95=102 thr=46.183 pass=True
+c1 n=  8 requests=2756 err=0.00% p95=201 thr=45.933 pass=True
+c1 n= 16 requests=2828 err=0.00% p95=364 thr=47.133 pass=True
+c1 n= 32 requests=2638 err=0.00% p95=832 thr=43.967 pass=False
+c1 n= 48 requests=2574 err=0.00% p95=1274 thr=42.900 pass=False
+c1 capacity recomputed=16 summary=16
+c2 n=  1 requests=1885 err=0.00% p95=40 thr=31.417 pass=True
+c2 n=  2 requests=3288 err=0.00% p95=47 thr=54.800 pass=True
+c2 n=  4 requests=3978 err=0.00% p95=81 thr=66.300 pass=True
+c2 n=  8 requests=6009 err=0.00% p95=107 thr=100.150 pass=True
+c2 n= 16 requests=6161 err=0.00% p95=196 thr=102.683 pass=True
+c2 n= 32 requests=4541 err=0.00% p95=1177 thr=75.683 pass=False
+c2 n= 48 requests=3818 err=0.00% p95=2369 thr=63.633 pass=False
+c2 capacity recomputed=16 summary=16
+c3 n=  1 requests=995 err=0.00% p95=60 thr=16.583 pass=True
+c3 n=  2 requests=2297 err=0.00% p95=62 thr=38.283 pass=True
+c3 n=  4 requests=3773 err=0.00% p95=77 thr=62.883 pass=True
+c3 n=  8 requests=9740 err=0.00% p95=62 thr=162.333 pass=True
+c3 n= 16 requests=16069 err=0.00% p95=79 thr=267.817 pass=True
+c3 n= 32 requests=9738 err=0.00% p95=690 thr=162.300 pass=False
+c3 n= 48 requests=7774 err=0.00% p95=1547 thr=129.567 pass=False
+c3 capacity recomputed=16 summary=16
+failover recomputed errors [0, 0, 0] n_users=8 stop-t0=30.10s (summary: [0, 0, 0])
+SUMMARY MATCHES RAW
+[K8] predictions baseline_predictions.jsonl: group 0 47/82 = 57.3%
+[K8] predictions baseline_predictions.jsonl: group 1 35/82 = 42.7%
+[K7] predictions baseline_predictions.jsonl: lines=82 missing_in_nginx=0 upstream_mismatch=0 time_off>2.0s=0 without_request_id=0
+[K9] baseline_predictions.jsonl: answer != recomputed-from-raw on 0 lines
+[K8] predictions predictions.jsonl: group 0 41/82 = 50.0%
+[K8] predictions predictions.jsonl: group 1 41/82 = 50.0%
+[K7] predictions predictions.jsonl: lines=82 missing_in_nginx=0 upstream_mismatch=0 time_off>2.0s=0 without_request_id=0
+[K9] predictions.jsonl: answer != recomputed-from-raw on 0 lines
+[K8] loadgen loadgen_raw.jsonl (config c3 rows): group 0 29459/58957 = 50.0%
+[K8] loadgen loadgen_raw.jsonl (config c3 rows): group 1 29498/58957 = 50.0%
+[K7] loadgen loadgen_raw.jsonl: lines=141644 missing_in_nginx=0 upstream_mismatch=0 time_off>2.0s=0 without_request_id=0
+FAILED:
+  access log fd73fb917342b081eeb71fedf48919f9: upstream host  != 127.0.0.1
+  access log fd73fb917342b081eeb71fedf48919f9: upstream port gpu not in the port table
+  access log cb695eb923bf13b16423a1b0c5f91017: upstream host  != 127.0.0.1
+  access log cb695eb923bf13b16423a1b0c5f91017: upstream port gpu not in the port table
+  access log d1b619a3d702304e0bd0b0f7b46b3c95: upstream host  != 127.0.0.1
+  access log d1b619a3d702304e0bd0b0f7b46b3c95: upstream port gpu not in the port table
+  access log 8fdc405bd0ce390f72fd0a85c5a96181: upstream host  != 127.0.0.1
+  access log 8fdc405bd0ce390f72fd0a85c5a96181: upstream port gpu not in the port table
+  access log 4386b64a484b8433ce93efb7ba307c2a: upstream host  != 127.0.0.1
+  access log 4386b64a484b8433ce93efb7ba307c2a: upstream port gpu not in the port table
+  access log 9db0104eac788ca8bc6a2a3ee852267c: upstream host  != 127.0.0.1
+  access log 9db0104eac788ca8bc6a2a3ee852267c: upstream port gpu not in the port table
+  access log 34e8ed388a9bf29570493262a4faa0ba: upstream host  != 127.0.0.1
+  access log 34e8ed388a9bf29570493262a4faa0ba: upstream port gpu not in the port table
+  access log 3ddce7d184c6df7d528c8236e2225a0c: upstream host  != 127.0.0.1
+  access log 3ddce7d184c6df7d528c8236e2225a0c: upstream port gpu not in the port table
+  access log a15237d26689c097d8c5d6ae2d885285: upstream host  != 127.0.0.1
+  access log a15237d26689c097d8c5d6ae2d885285: upstream port gpu not in the port table
+  access log 7b0302cae7e2e5ba08f0b8fa6223a3e6: upstream host  != 127.0.0.1
+  access log 7b0302cae7e2e5ba08f0b8fa6223a3e6: upstream port gpu not in the port table
+  access log afe3801e204175868f2c5ddc0ea63be5: upstream host  != 127.0.0.1
+  access log afe3801e204175868f2c5ddc0ea63be5: upstream port gpu not in the port table
+  access log 911a83890a139504b092efa7fd076e0b: upstream host  != 127.0.0.1
+  access log 911a83890a139504b092efa7fd076e0b: upstream port gpu not in the port table
+  access log 726ac25eadbc28fe04ddcd5f1a3fed9d: upstream host  != 127.0.0.1
+  access log 726ac25eadbc28fe04ddcd5f1a3fed9d: upstream port gpu not in the port table
+  access log 68f184f2466033cef1cbff04a4f8ecb4: upstream host  != 127.0.0.1
+  access log 68f184f2466033cef1cbff04a4f8ecb4: upstream port gpu not in the port table
+  access log 3eb3d1cdc97ae1433289ef471bda698c: upstream host  != 127.0.0.1
+  access log 3eb3d1cdc97ae1433289ef471bda698c: upstream port gpu not in the port table

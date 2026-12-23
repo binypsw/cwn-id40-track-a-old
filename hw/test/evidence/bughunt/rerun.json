@@ -1,0 +1,1038 @@
+{
+  "config": {
+    "configFile": "/app/playwright.config.ts",
+    "rootDir": "/app/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": {},
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/failures/rerun.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/app/out/artifacts-main",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "/app/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "version": "1.49.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "02-rules.spec.ts",
+      "file": "02-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R3-2 R3 P=4 NV=2 (50% exactly) -> WARN",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "failed",
+                  "duration": 3032,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n    at /app/tests/02-rules.spec.ts:37:20",
+                    "matcherResult": {
+                      "actual": "ALERT",
+                      "expected": "WARN",
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/02-rules.spec.ts",
+                      "column": 20,
+                      "line": 37
+                    },
+                    "snippet": "  35 |     await caption(page, `${file} -> expect ${expected}`);\n  36 |     const { status, row } = await statusOfFile(page, file);\n> 37 |     expect(status).toBe(expected);\n     |                    ^\n  38 |     expect(row.original, 'original_status equals computed status').toBe(expected);\n  39 |     expect(row.attempts).toBe('1');\n  40 |   });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/02-rules.spec.ts",
+                        "column": 20,
+                        "line": 37
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n\n  35 |     await caption(page, `${file} -> expect ${expected}`);\n  36 |     const { status, row } = await statusOfFile(page, file);\n> 37 |     expect(status).toBe(expected);\n     |                    ^\n  38 |     expect(row.original, 'original_status equals computed status').toBe(expected);\n  39 |     expect(row.attempts).toBe('1');\n  40 |   });\n    at /app/tests/02-rules.spec.ts:37:20"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:18:15.214Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R3-2-R3-P-4-NV-2-50-exactly---WARN/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R3-2-R3-P-4-NV-2-50-exactly---WARN/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/02-rules.spec.ts",
+                    "column": 20,
+                    "line": 37
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-5fadd7af06666c74011e",
+          "file": "02-rules.spec.ts",
+          "line": 34,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "03-batch.spec.ts",
+      "file": "03-batch.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G3-2 urgent batch of 5 is accepted (G3)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "failed",
+                  "duration": 913,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m\n    at acceptedAndFinal (/app/tests/03-batch.spec.ts:19:47)\n    at /app/tests/03-batch.spec.ts:92:16",
+                    "matcherResult": {
+                      "actual": "error",
+                      "expected": "ok",
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/03-batch.spec.ts",
+                      "column": 47,
+                      "line": 19
+                    },
+                    "snippet": "  17 | async function acceptedAndFinal(page: any, files: any[], urgent = false, final = true) {\n  18 |   await loginOk(page, 'staff1');\n> 19 |   expect(await submitUi(page, files, urgent)).toBe('ok');\n     |                                               ^\n  20 |   await page.goto('/results');\n  21 |   return final ? waitRowsFinal(page, files.length) : rowsUi(page);\n  22 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/03-batch.spec.ts",
+                        "column": 47,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m\n\n  17 | async function acceptedAndFinal(page: any, files: any[], urgent = false, final = true) {\n  18 |   await loginOk(page, 'staff1');\n> 19 |   expect(await submitUi(page, files, urgent)).toBe('ok');\n     |                                               ^\n  20 |   await page.goto('/results');\n  21 |   return final ? waitRowsFinal(page, files.length) : rowsUi(page);\n  22 | }\n    at acceptedAndFinal (/app/tests/03-batch.spec.ts:19:47)\n    at /app/tests/03-batch.spec.ts:92:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:18:19.601Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G3-2-urgent-batch-of-5-is-accepted-G3-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G3-2-urgent-batch-of-5-is-accepted-G3-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/03-batch.spec.ts",
+                    "column": 47,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-632e4a722c79a8fc4342",
+          "file": "03-batch.spec.ts",
+          "line": 91,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "04-queue.spec.ts",
+      "file": "04-queue.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G4-1 paused: 10 normal + 5 + 5 urgent, then resume: <=4 urgent in a row, all urgent before 3rd normal (G4, V9)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "status": "failed",
+                  "duration": 517,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n    at /app/tests/04-queue.spec.ts:18:64",
+                    "matcherResult": {
+                      "actual": 400,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 18
+                    },
+                    "snippet": "  16 |   await setPaused(true);\n  17 |   expect((await s1.submit(names(`${P5}_n`, 10))).status).toBe(201);\n> 18 |   expect((await s1.submit(names(`${P5}_ua`, 5), true)).status).toBe(201);\n     |                                                                ^\n  19 |   expect((await s2.submit(names(`${P5}_ub`, 5), true)).status).toBe(201);\n  20 |   await setPaused(false);\n  21 |   const rows = await viewAsReviewer(page, 20);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n\n  16 |   await setPaused(true);\n  17 |   expect((await s1.submit(names(`${P5}_n`, 10))).status).toBe(201);\n> 18 |   expect((await s1.submit(names(`${P5}_ua`, 5), true)).status).toBe(201);\n     |                                                                ^\n  19 |   expect((await s2.submit(names(`${P5}_ub`, 5), true)).status).toBe(201);\n  20 |   await setPaused(false);\n  21 |   const rows = await viewAsReviewer(page, 20);\n    at /app/tests/04-queue.spec.ts:18:64"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:18:21.319Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-1-paused-10-4ccd4-nt-before-3rd-normal-G4-V9-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-1-paused-10-4ccd4-nt-before-3rd-normal-G4-V9-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-3a6987d9ac26d54113d6",
+          "file": "04-queue.spec.ts",
+          "line": 14,
+          "column": 5
+        },
+        {
+          "title": "TC-G4-2 4 urgent in a row while normal waits -> next must be normal (G4)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "status": "failed",
+                  "duration": 94658,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate\n    at waitRowsFinal (/app/lib/sg.ts:178:3)\n    at /app/tests/04-queue.spec.ts:45:16",
+                    "location": {
+                      "file": "/app/lib/sg.ts",
+                      "column": 3,
+                      "line": 178
+                    },
+                    "snippet": "   at ../lib/sg.ts:178\n\n  176 | /** Wait on /results until `n` rows exist and all are final. */\n  177 | export async function waitRowsFinal(page: Page, n: number, timeout = 90_000): Promise<Row[]> {\n> 178 |   await expect\n      |   ^\n  179 |     .poll(async () => { const r = await rowsUi(page); return r.length >= n && r.every((x) => isFinal(x.status)); }, { timeout, intervals: [300, 500, 1000] })\n  180 |     .toBe(true);\n  181 |   return rowsUi(page);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/lib/sg.ts",
+                        "column": 3,
+                        "line": 178
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate\n\n   at ../lib/sg.ts:178\n\n  176 | /** Wait on /results until `n` rows exist and all are final. */\n  177 | export async function waitRowsFinal(page: Page, n: number, timeout = 90_000): Promise<Row[]> {\n> 178 |   await expect\n      |   ^\n  179 |     .poll(async () => { const r = await rowsUi(page); return r.length >= n && r.every((x) => isFinal(x.status)); }, { timeout, intervals: [300, 500, 1000] })\n  180 |     .toBe(true);\n  181 |   return rowsUi(page);\n    at waitRowsFinal (/app/lib/sg.ts:178:3)\n    at /app/tests/04-queue.spec.ts:45:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:18:22.608Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-2-4-urgent--bbc83-s---next-must-be-normal-G4-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-2-4-urgent--bbc83-s---next-must-be-normal-G4-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/lib/sg.ts",
+                    "column": 3,
+                    "line": 178
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-680cac983496d058b0bc",
+          "file": "04-queue.spec.ts",
+          "line": 38,
+          "column": 5
+        },
+        {
+          "title": "TC-G4-4 no normal waiting: urgent items may follow each other without limit (G4)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "status": "failed",
+                  "duration": 94491,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate\n    at waitRowsFinal (/app/lib/sg.ts:178:3)\n    at /app/tests/04-queue.spec.ts:69:16",
+                    "location": {
+                      "file": "/app/lib/sg.ts",
+                      "column": 3,
+                      "line": 178
+                    },
+                    "snippet": "   at ../lib/sg.ts:178\n\n  176 | /** Wait on /results until `n` rows exist and all are final. */\n  177 | export async function waitRowsFinal(page: Page, n: number, timeout = 90_000): Promise<Row[]> {\n> 178 |   await expect\n      |   ^\n  179 |     .poll(async () => { const r = await rowsUi(page); return r.length >= n && r.every((x) => isFinal(x.status)); }, { timeout, intervals: [300, 500, 1000] })\n  180 |     .toBe(true);\n  181 |   return rowsUi(page);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/lib/sg.ts",
+                        "column": 3,
+                        "line": 178
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate\n\n   at ../lib/sg.ts:178\n\n  176 | /** Wait on /results until `n` rows exist and all are final. */\n  177 | export async function waitRowsFinal(page: Page, n: number, timeout = 90_000): Promise<Row[]> {\n> 178 |   await expect\n      |   ^\n  179 |     .poll(async () => { const r = await rowsUi(page); return r.length >= n && r.every((x) => isFinal(x.status)); }, { timeout, intervals: [300, 500, 1000] })\n  180 |     .toBe(true);\n  181 |   return rowsUi(page);\n    at waitRowsFinal (/app/lib/sg.ts:178:3)\n    at /app/tests/04-queue.spec.ts:69:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:19:58.005Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-4-no-normal-986ac-ach-other-without-limit-G4-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-4-no-normal-986ac-ach-other-without-limit-G4-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/lib/sg.ts",
+                    "column": 3,
+                    "line": 178
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-03959f69922420cb184b",
+          "file": "04-queue.spec.ts",
+          "line": 63,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-1 P+n = 199 is accepted (G6, FR-05)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "status": "passed",
+                  "duration": 1486,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:21:33.312Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-1-P-n-199-is-accepted-G6-FR-05-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-6abace101a23556373d9",
+          "file": "04-queue.spec.ts",
+          "line": 172,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-2 P+n = 200 is accepted (G6)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "status": "failed",
+                  "duration": 1201,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m\n    at /app/tests/04-queue.spec.ts:183:54",
+                    "matcherResult": {
+                      "actual": "error",
+                      "expected": "ok",
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 54,
+                      "line": 183
+                    },
+                    "snippet": "  181 |   await g6(170);\n  182 |   await loginOk(page, 'staff1');\n> 183 |   expect(await submitUi(page, names(`${P5}_x`, 30))).toBe('ok');\n      |                                                      ^\n  184 |   const adm = await Api.as('admin1');\n  185 |   expect((await adm.get('/api/telemetry')).json.pending).toBe(200);\n  186 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 54,
+                        "line": 183
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m\n\n  181 |   await g6(170);\n  182 |   await loginOk(page, 'staff1');\n> 183 |   expect(await submitUi(page, names(`${P5}_x`, 30))).toBe('ok');\n      |                                                      ^\n  184 |   const adm = await Api.as('admin1');\n  185 |   expect((await adm.get('/api/telemetry')).json.pending).toBe(200);\n  186 | });\n    at /app/tests/04-queue.spec.ts:183:54"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:21:34.882Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-2-P-n-200-is-accepted-G6-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-2-P-n-200-is-accepted-G6-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 54,
+                    "line": 183
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-6e3a5abe5e255c08d17b",
+          "file": "04-queue.spec.ts",
+          "line": 180,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-3 P+n = 201 -> 429 with Retry-After: 60, nothing stored (G6)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "status": "failed",
+                  "duration": 837,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at g6 (/app/tests/04-queue.spec.ts:165:64)\n    at /app/tests/04-queue.spec.ts:189:18",
+                    "matcherResult": {
+                      "actual": 429,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 165
+                    },
+                    "snippet": "  163 |     const n = Math.min(30, left);\n  164 |     const who = i++ % 2 ? s2 : s1;\n> 165 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  166 |     left -= n;\n  167 |   }\n  168 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 165
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  163 |     const n = Math.min(30, left);\n  164 |     const who = i++ % 2 ? s2 : s1;\n> 165 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  166 |     left -= n;\n  167 |   }\n  168 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n    at g6 (/app/tests/04-queue.spec.ts:165:64)\n    at /app/tests/04-queue.spec.ts:189:18"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:21:36.771Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-3-P-n-201---0fdf7-After-60-nothing-stored-G6-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-3-P-n-201---0fdf7-After-60-nothing-stored-G6-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 165
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-6e888e3bfbbbe50d948b",
+          "file": "04-queue.spec.ts",
+          "line": 188,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-4 P=180, n=30 (210) -> 429 Retry-After: 120 (G6)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "status": "passed",
+                  "duration": 1569,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:21:38.375Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-4-P-180-n-30-210---429-Retry-After-120-G6-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-999534e4b20094431b74",
+          "file": "04-queue.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-5 urgent batch is accepted even at P=200 (G6, G3)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "status": "failed",
+                  "duration": 680,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at g6 (/app/tests/04-queue.spec.ts:165:64)\n    at /app/tests/04-queue.spec.ts:212:3",
+                    "matcherResult": {
+                      "actual": 429,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 165
+                    },
+                    "snippet": "  163 |     const n = Math.min(30, left);\n  164 |     const who = i++ % 2 ? s2 : s1;\n> 165 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  166 |     left -= n;\n  167 |   }\n  168 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 165
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  163 |     const n = Math.min(30, left);\n  164 |     const who = i++ % 2 ? s2 : s1;\n> 165 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  166 |     left -= n;\n  167 |   }\n  168 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n    at g6 (/app/tests/04-queue.spec.ts:165:64)\n    at /app/tests/04-queue.spec.ts:212:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:21:40.024Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-5-urgent-ba-56464-cepted-even-at-P-200-G6-G3-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-5-urgent-ba-56464-cepted-even-at-P-200-G6-G3-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 165
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-152daf2fef41a3cb4a13",
+          "file": "04-queue.spec.ts",
+          "line": 211,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-6 pending urgent items are not counted in P: 199 normal + 5 urgent -> 1 normal is accepted (200), the next is 429 (G6)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "status": "failed",
+                  "duration": 788,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n    at g6 (/app/tests/04-queue.spec.ts:168:95)\n    at /app/tests/04-queue.spec.ts:220:18",
+                    "matcherResult": {
+                      "actual": 400,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 95,
+                      "line": 168
+                    },
+                    "snippet": "  166 |     left -= n;\n  167 |   }\n> 168 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n      |                                                                                               ^\n  169 |   return { s1, s2 };\n  170 | }\n  171 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 95,
+                        "line": 168
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n\n  166 |     left -= n;\n  167 |   }\n> 168 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n      |                                                                                               ^\n  169 |   return { s1, s2 };\n  170 | }\n  171 |\n    at g6 (/app/tests/04-queue.spec.ts:168:95)\n    at /app/tests/04-queue.spec.ts:220:18"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:21:41.391Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-6-pending-u-fc4db-ted-200-the-next-is-429-G6-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-6-pending-u-fc4db-ted-200-the-next-is-429-G6-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 95,
+                    "line": 168
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-96286f8a07512a162776",
+          "file": "04-queue.spec.ts",
+          "line": 217,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-9 concurrent submissions at P=199: exactly one 1-item batch is accepted, the others get 429 (G6, FR-05)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "status": "failed",
+                  "duration": 4354,
+                  "error": {
+                    "message": "Error: exactly one accepted\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m",
+                    "stack": "Error: exactly one accepted\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m\n    at /app/tests/04-queue.spec.ts:239:66",
+                    "matcherResult": {
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 66,
+                      "line": 239
+                    },
+                    "snippet": "  237 |   const codes = out.map((r) => r.status).sort();\n  238 |   await evidence(page, 'TC-G6-9 6 simultaneous 1-item batches at P=199', [`status codes: ${codes.join(' ')}`]);\n> 239 |   expect(codes.filter((c) => c === 201), 'exactly one accepted').toHaveLength(1);\n      |                                                                  ^\n  240 |   expect(codes.filter((c) => c === 429), 'the rest refused').toHaveLength(5);\n  241 |   const adm = await Api.as('admin1');\n  242 |   expect((await adm.get('/api/telemetry')).json.pending, 'never above 200').toBe(200);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 66,
+                        "line": 239
+                      },
+                      "message": "Error: exactly one accepted\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m\n\n  237 |   const codes = out.map((r) => r.status).sort();\n  238 |   await evidence(page, 'TC-G6-9 6 simultaneous 1-item batches at P=199', [`status codes: ${codes.join(' ')}`]);\n> 239 |   expect(codes.filter((c) => c === 201), 'exactly one accepted').toHaveLength(1);\n      |                                                                  ^\n  240 |   expect(codes.filter((c) => c === 429), 'the rest refused').toHaveLength(5);\n  241 |   const adm = await Api.as('admin1');\n  242 |   expect((await adm.get('/api/telemetry')).json.pending, 'never above 200').toBe(200);\n    at /app/tests/04-queue.spec.ts:239:66"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:21:42.984Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-9-concurren-42d8d-he-others-get-429-G6-FR-05-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-9-concurren-42d8d-he-others-get-429-G6-FR-05-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 66,
+                    "line": 239
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-ae45bcd7890fb877ed88",
+          "file": "04-queue.spec.ts",
+          "line": 234,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-7 Retry-After formula: P+n=208 -> 60, 209 -> 120 (G6)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "status": "failed",
+                  "duration": 1370,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at g6 (/app/tests/04-queue.spec.ts:165:64)\n    at /app/tests/04-queue.spec.ts:246:18",
+                    "matcherResult": {
+                      "actual": 429,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 165
+                    },
+                    "snippet": "  163 |     const n = Math.min(30, left);\n  164 |     const who = i++ % 2 ? s2 : s1;\n> 165 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  166 |     left -= n;\n  167 |   }\n  168 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 165
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  163 |     const n = Math.min(30, left);\n  164 |     const who = i++ % 2 ? s2 : s1;\n> 165 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  166 |     left -= n;\n  167 |   }\n  168 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n    at g6 (/app/tests/04-queue.spec.ts:165:64)\n    at /app/tests/04-queue.spec.ts:246:18"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:21:48.565Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-7-Retry-Aft-235d0--P-n-208---60-209---120-G6-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-7-Retry-Aft-235d0--P-n-208---60-209---120-G6-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 165
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-9b306aa4cbc6677aac7f",
+          "file": "04-queue.spec.ts",
+          "line": 245,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-8 after the queue drains, normal batches are accepted again (G6, FR-05)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "failed",
+                  "duration": 1276,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at g6 (/app/tests/04-queue.spec.ts:165:64)\n    at /app/tests/04-queue.spec.ts:261:18",
+                    "matcherResult": {
+                      "actual": 429,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 165
+                    },
+                    "snippet": "  163 |     const n = Math.min(30, left);\n  164 |     const who = i++ % 2 ? s2 : s1;\n> 165 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  166 |     left -= n;\n  167 |   }\n  168 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 165
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  163 |     const n = Math.min(30, left);\n  164 |     const who = i++ % 2 ? s2 : s1;\n> 165 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  166 |     left -= n;\n  167 |   }\n  168 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n    at g6 (/app/tests/04-queue.spec.ts:165:64)\n    at /app/tests/04-queue.spec.ts:261:18"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T17:21:51.439Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-8-after-the-65f5d-re-accepted-again-G6-FR-05-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-8-after-the-65f5d-re-accepted-again-G6-FR-05-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 165
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-71fb89c5db6d825b749d",
+          "file": "04-queue.spec.ts",
+          "line": 260,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T17:18:13.300Z",
+    "duration": 219822.035,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 12,
+    "flaky": 0
+  }
+}

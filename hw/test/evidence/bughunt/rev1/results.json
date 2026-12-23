@@ -1,0 +1,4537 @@
+{
+  "config": {
+    "configFile": "/app/playwright.config.ts",
+    "rootDir": "/app/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": {},
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/failures/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/app/out/artifacts-main",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "/app/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "version": "1.49.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-auth-misc.spec.ts",
+      "file": "01-auth-misc.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-AUTH-1 four accounts can log in (FR-01, V1)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 2190,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:28.880Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/01-auth-misc-TC-AUTH-1-four-accounts-can-log-in-FR-01-V1-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a4e7b2fb65ad4874d718-deca447e8cbbe5373aab",
+          "file": "01-auth-misc.spec.ts",
+          "line": 7,
+          "column": 5
+        },
+        {
+          "title": "TC-AUTH-2 wrong password is rejected with login-error (FR-01)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 704,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:31.272Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/01-auth-misc-TC-AUTH-2-wro-4198e-ted-with-login-error-FR-01-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a4e7b2fb65ad4874d718-0155084ae0c42253d355",
+          "file": "01-auth-misc.spec.ts",
+          "line": 20,
+          "column": 5
+        },
+        {
+          "title": "TC-AUTH-3 unknown user and empty credentials are rejected (FR-01)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 580,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:31.985Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/01-auth-misc-TC-AUTH-3-unk-af50c-entials-are-rejected-FR-01-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a4e7b2fb65ad4874d718-365ecae55a79876b8cae",
+          "file": "01-auth-misc.spec.ts",
+          "line": 28,
+          "column": 5
+        },
+        {
+          "title": "TC-AUTH-4 logout ends the session (FR-01, FR-02)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:32.576Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/01-auth-misc-TC-AUTH-4-logout-ends-the-session-FR-01-FR-02-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a4e7b2fb65ad4874d718-5bf73a2d6ceb7a2b0e09",
+          "file": "01-auth-misc.spec.ts",
+          "line": 38,
+          "column": 5
+        },
+        {
+          "title": "TC-HEALTH-1 /api/health answers 200 {\"status\":\"ok\"} (FR-18, NFR-06)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 262,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:33.397Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/01-auth-misc-TC-HEALTH-1-a-30483-200-status-ok-FR-18-NFR-06-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a4e7b2fb65ad4874d718-d7070e675e66e6e8c6c2",
+          "file": "01-auth-misc.spec.ts",
+          "line": 49,
+          "column": 5
+        },
+        {
+          "title": "TC-STAMP-1 build-stamp on every page: tag, mode, commit, UTC time (FR-16)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 1585,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:33.667Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/01-auth-misc-TC-STAMP-1-bu-64a3d-mode-commit-UTC-time-FR-16-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a4e7b2fb65ad4874d718-27874dd3398b3c7b1550",
+          "file": "01-auth-misc.spec.ts",
+          "line": 59,
+          "column": 5
+        },
+        {
+          "title": "TC-API-1 test API needs X-Test-Key (FR-17)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 3017,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:35.264Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/01-auth-misc-TC-API-1-test-API-needs-X-Test-Key-FR-17-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a4e7b2fb65ad4874d718-298dc0fb1244fd5dac7c",
+          "file": "01-auth-misc.spec.ts",
+          "line": 77,
+          "column": 5
+        },
+        {
+          "title": "TC-API-2 reset clears items and restarts seq at 1; users survive (FR-17)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 1710,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:38.290Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/01-auth-misc-TC-API-2-rese-b8024-q-at-1-users-survive-FR-17-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a4e7b2fb65ad4874d718-a89eaa3c9ca0ecc44f3a",
+          "file": "01-auth-misc.spec.ts",
+          "line": 90,
+          "column": 5
+        },
+        {
+          "title": "TC-OK-1 an ordinary item gets OK (V1, FR-10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 2764,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:40.008Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/01-auth-misc-TC-OK-1-an-ordinary-item-gets-OK-V1-FR-10-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a4e7b2fb65ad4874d718-fdad0c7526c1d2bea16b",
+          "file": "01-auth-misc.spec.ts",
+          "line": 107,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "02-rules.spec.ts",
+      "file": "02-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 R1 NH=0 -> OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 2710,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:42.796Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R1-1-R1-NH-0---OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-36924fc80fdbc384378d",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R1-2 R1 NH=1 -> ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 2726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:45.513Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R1-2-R1-NH-1---ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-63fecf14ed81c140a946",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R1-3 R1 NH=2 -> ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 2749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:48.245Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R1-3-R1-NH-2---ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-528bf4ed77e7be266e83",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R2-1 R2 NM=0 -> OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 2747,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:51.005Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R2-1-R2-NM-0---OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-e2472dfba8c213a88b8e",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R2-2 R2 NM=1 -> WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 2660,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:53.760Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R2-2-R2-NM-1---WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-58207c64dd4c117af781",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R2-3 R2 NM=2 -> ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 2708,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:56.428Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R2-3-R2-NM-2---ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-af4728f4b433d30ec196",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R2-4 R2 NM=3 -> ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 2869,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:24:59.145Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R2-4-R2-NM-3---ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-2db568c8fa0e0273cfe2",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R3-1 R3 P=4 NV=1 (25%) -> WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 2769,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:02.022Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R3-1-R3-P-4-NV-1-25---WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-a7ac9321b6811dc9e9b5",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R3-2 R3 P=4 NV=2 (50% exactly) -> WARN",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "failed",
+                  "duration": 2843,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n    at /app/tests/02-rules.spec.ts:35:20",
+                    "matcherResult": {
+                      "actual": "ALERT",
+                      "expected": "WARN",
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/02-rules.spec.ts",
+                      "column": 20,
+                      "line": 35
+                    },
+                    "snippet": "  33 |     await caption(page, `${file} -> expect ${expected}`);\n  34 |     const { status, row } = await statusOfFile(page, file);\n> 35 |     expect(status).toBe(expected);\n     |                    ^\n  36 |     expect(row.original, 'original_status equals computed status').toBe(expected);\n  37 |     expect(row.attempts).toBe('1');\n  38 |   });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/02-rules.spec.ts",
+                        "column": 20,
+                        "line": 35
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n\n  33 |     await caption(page, `${file} -> expect ${expected}`);\n  34 |     const { status, row } = await statusOfFile(page, file);\n> 35 |     expect(status).toBe(expected);\n     |                    ^\n  36 |     expect(row.original, 'original_status equals computed status').toBe(expected);\n  37 |     expect(row.attempts).toBe('1');\n  38 |   });\n    at /app/tests/02-rules.spec.ts:35:20"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:04.799Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R3-2-R3-P-4-NV-2-50-exactly---WARN/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R3-2-R3-P-4-NV-2-50-exactly---WARN/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/02-rules.spec.ts",
+                    "column": 20,
+                    "line": 35
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-5fadd7af06666c74011e",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R3-3 R3 P=4 NV=3 (75%) -> ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2898,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:08.500Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R3-3-R3-P-4-NV-3-75---ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-07533cbcb801930843a1",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R3-4 R3 P=3 NV=1 (33%) -> WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2746,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:11.478Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R3-4-R3-P-3-NV-1-33---WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-4be0eda138a73efb9900",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R3-5 R3 P=3 NV=2 (66%) -> ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2695,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:14.234Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R3-5-R3-P-3-NV-2-66---ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-97ea11b11f9856f09469",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R3-6 R3 P=1 NV=1 (100%) -> ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2780,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:16.939Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R3-6-R3-P-1-NV-1-100---ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-d056a155cae3318c086c",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R4-1 R4 P=0 -> INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2717,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:19.726Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R4-1-R4-P-0---INVALID/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-4c37d9546f5be6a987bb",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R4-2 R4 P=1 -> OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2761,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:22.452Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R4-2-R4-P-1---OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-1612369da0586e9e67ca",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R4-3 R4 P=2 -> OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2705,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:25.222Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R4-3-R4-P-2---OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-9fc327508a5ea2a38994",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R4-4 R4 P=15 -> OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2706,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:27.937Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R4-4-R4-P-15---OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-b7b9802cabd885e1de6b",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R4-5 R4 P=16 -> INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2701,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:30.650Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R4-5-R4-P-16---INVALID/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-f731fd6567b580cb1052",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-R4-6 R4 P=17 -> INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:33.360Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-R4-6-R4-P-17---INVALID/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-b758215f839c6ce275c8",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-PRI-1 G7 INVALID beats ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2723,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:36.119Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-PRI-1-G7-INVALID-beats-ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-b11e10c0fc0f80e77fae",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-PRI-2 G7 ALERT beats WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2807,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:38.851Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-PRI-2-G7-ALERT-beats-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-25d42e7ab093d108b826",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-PRI-3 G7 P=0 beats NH",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2687,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:41.667Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-PRI-3-G7-P-0-beats-NH/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-3c6424c5420cae22f0f0",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-MOCK-1 mock: malformed file name -> p3_nh0_nm0_nv0 -> OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2693,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:44.362Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-MOCK-1-mock-ma-9df26--name---p3-nh0-nm0-nv0---OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-61cbcfa5825315703ac1",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-MOCK-2 mock: suffix after the pattern is ignored (NM=1 WARN, NV 4/6 ALERT)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2722,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:47.063Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-MOCK-2-mock-su-8948a-red-NM-1-WARN-NV-4-6-ALERT-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-f4e9bc74a1feb7a1116d",
+          "file": "02-rules.spec.ts",
+          "line": 32,
+          "column": 7
+        },
+        {
+          "title": "TC-MOCK-3 a PNG upload is classified the same way (G2, FR-19)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2697,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:49.791Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/02-rules-TC-MOCK-3-a-PNG-u-b84dd-fied-the-same-way-G2-FR-19-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-ffe6c72dc3195502a721",
+          "file": "02-rules.spec.ts",
+          "line": 41,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "03-batch.spec.ts",
+      "file": "03-batch.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G1-1 empty batch (0 files) is rejected (G1, FR-04)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 951,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:52.512Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G1-1-empty-batch-0-files-is-rejected-G1-FR-04-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-98baccfa11d45b096278",
+          "file": "03-batch.spec.ts",
+          "line": 24,
+          "column": 5
+        },
+        {
+          "title": "TC-G1-2 batch of 1 is accepted (G1, FR-03)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2736,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:53.473Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G1-2-batch-of-1-is-accepted-G1-FR-03-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-e190ee4278cb2a0ed6b4",
+          "file": "03-batch.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "TC-G1-3 batch of 30 is accepted and finishes < 60 s (G1, NFR-05, V1)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 3720,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "TC-G1-3 wall time 3.2 s\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:56.222Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G1-3-batch-of--97595-finishes-60-s-G1-NFR-05-V1-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-41a05d1a455127cd6724",
+          "file": "03-batch.spec.ts",
+          "line": 35,
+          "column": 5
+        },
+        {
+          "title": "TC-G1-4 batch of 31 is rejected as a whole (G1, FR-04)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 885,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:25:59.950Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G1-4-batch-of--b7498-jected-as-a-whole-G1-FR-04-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-6951d4936dfc37598f91",
+          "file": "03-batch.spec.ts",
+          "line": 49,
+          "column": 5
+        },
+        {
+          "title": "TC-G2-1 image of exactly 5 MiB is accepted (G2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 3617,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:00.842Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G2-1-image-of-exactly-5-MiB-is-accepted-G2-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-e0cfa5786e0f717295df",
+          "file": "03-batch.spec.ts",
+          "line": 53,
+          "column": 5
+        },
+        {
+          "title": "TC-G2-2 image of 5 MiB - 1 byte is accepted (G2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 3699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:04.468Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G2-2-image-of-5-MiB---1-byte-is-accepted-G2-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-a5bb565680c038c0c886",
+          "file": "03-batch.spec.ts",
+          "line": 58,
+          "column": 5
+        },
+        {
+          "title": "TC-G2-3 image of 5 MiB + 1 byte is rejected (G2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 1770,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:08.176Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G2-3-image-of-5-MiB-1-byte-is-rejected-G2-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-616bc071ec17629de41a",
+          "file": "03-batch.spec.ts",
+          "line": 63,
+          "column": 5
+        },
+        {
+          "title": "TC-G2-4 one .gif among 5 good files rejects the whole batch (G2, FR-04)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 884,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:09.954Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G2-4-one-gif-a-922db-s-the-whole-batch-G2-FR-04-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-27c5556206844a05c397",
+          "file": "03-batch.spec.ts",
+          "line": 67,
+          "column": 5
+        },
+        {
+          "title": "TC-G2-5 a .png image is accepted (G2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2674,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:10.846Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G2-5-a-png-image-is-accepted-G2-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-971bb31d4c8f2483f306",
+          "file": "03-batch.spec.ts",
+          "line": 71,
+          "column": 5
+        },
+        {
+          "title": "TC-G2-6 a .jpg name with GIF bytes is rejected (G2 magic bytes)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 864,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:13.527Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G2-6-a-jpg-nam-f07ef-is-rejected-G2-magic-bytes-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-966edb2b292805d90d7f",
+          "file": "03-batch.spec.ts",
+          "line": 76,
+          "column": 5
+        },
+        {
+          "title": "TC-G2-7 one oversized file among good ones rejects the whole batch (G2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 1821,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:14.400Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G2-7-one-overs-6bf9d-rejects-the-whole-batch-G2-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-c16422257af087c540f2",
+          "file": "03-batch.spec.ts",
+          "line": 80,
+          "column": 5
+        },
+        {
+          "title": "TC-G3-1 urgent batch of 4 is accepted, data-urgent=true (G3)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 2727,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:16.229Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G3-1-urgent-ba-f4f16-cepted-data-urgent-true-G3-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-a8e979533a740acce2eb",
+          "file": "03-batch.spec.ts",
+          "line": 84,
+          "column": 5
+        },
+        {
+          "title": "TC-G3-2 urgent batch of 5 is accepted (G3)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "failed",
+                  "duration": 773,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m\n    at acceptedAndFinal (/app/tests/03-batch.spec.ts:19:47)\n    at /app/tests/03-batch.spec.ts:91:16",
+                    "matcherResult": {
+                      "actual": "error",
+                      "expected": "ok",
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/03-batch.spec.ts",
+                      "column": 47,
+                      "line": 19
+                    },
+                    "snippet": "  17 | async function acceptedAndFinal(page: any, files: any[], urgent = false, final = true) {\n  18 |   await loginOk(page, 'staff1');\n> 19 |   expect(await submitUi(page, files, urgent)).toBe('ok');\n     |                                               ^\n  20 |   await page.goto('/results');\n  21 |   return final ? waitRowsFinal(page, files.length) : rowsUi(page);\n  22 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/03-batch.spec.ts",
+                        "column": 47,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m\n\n  17 | async function acceptedAndFinal(page: any, files: any[], urgent = false, final = true) {\n  18 |   await loginOk(page, 'staff1');\n> 19 |   expect(await submitUi(page, files, urgent)).toBe('ok');\n     |                                               ^\n  20 |   await page.goto('/results');\n  21 |   return final ? waitRowsFinal(page, files.length) : rowsUi(page);\n  22 | }\n    at acceptedAndFinal (/app/tests/03-batch.spec.ts:19:47)\n    at /app/tests/03-batch.spec.ts:91:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:18.960Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G3-2-urgent-batch-of-5-is-accepted-G3-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G3-2-urgent-batch-of-5-is-accepted-G3-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/03-batch.spec.ts",
+                    "column": 47,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-632e4a722c79a8fc4342",
+          "file": "03-batch.spec.ts",
+          "line": 90,
+          "column": 5
+        },
+        {
+          "title": "TC-G3-3 urgent batch of 6 is rejected as a whole (G3)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "status": "passed",
+                  "duration": 993,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:20.582Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G3-3-urgent-ba-4df38--is-rejected-as-a-whole-G3-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-464c3de91e6e206ac824",
+          "file": "03-batch.spec.ts",
+          "line": 96,
+          "column": 5
+        },
+        {
+          "title": "TC-G3-4 normal batch of 6 is accepted, data-urgent=false (G3)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "status": "passed",
+                  "duration": 2755,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:21.665Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-G3-4-normal-ba-e60d9-epted-data-urgent-false-G3-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-a7ac5f684460bc2f6dcb",
+          "file": "03-batch.spec.ts",
+          "line": 100,
+          "column": 5
+        },
+        {
+          "title": "TC-STORE-1 accepted items are stored QUEUED with unit/urgent, no seq until picked (FR-06, FR-07)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "status": "passed",
+                  "duration": 3067,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:24.429Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/03-batch-TC-STORE-1-accept-8bfe2-q-until-picked-FR-06-FR-07-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-48bd386224beea3fc474",
+          "file": "03-batch.spec.ts",
+          "line": 106,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "04-queue.spec.ts",
+      "file": "04-queue.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G4-1 paused: 10 normal + 5 + 5 urgent, then resume: <=4 urgent in a row, all urgent before 3rd normal (G4, V9)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "status": "failed",
+                  "duration": 429,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n    at /app/tests/04-queue.spec.ts:18:64",
+                    "matcherResult": {
+                      "actual": 400,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 18
+                    },
+                    "snippet": "  16 |   await setPaused(true);\n  17 |   expect((await s1.submit(names(`${P5}_n`, 10))).status).toBe(201);\n> 18 |   expect((await s1.submit(names(`${P5}_ua`, 5), true)).status).toBe(201);\n     |                                                                ^\n  19 |   expect((await s2.submit(names(`${P5}_ub`, 5), true)).status).toBe(201);\n  20 |   await setPaused(false);\n  21 |   const rows = await viewAsReviewer(page, 20);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n\n  16 |   await setPaused(true);\n  17 |   expect((await s1.submit(names(`${P5}_n`, 10))).status).toBe(201);\n> 18 |   expect((await s1.submit(names(`${P5}_ua`, 5), true)).status).toBe(201);\n     |                                                                ^\n  19 |   expect((await s2.submit(names(`${P5}_ub`, 5), true)).status).toBe(201);\n  20 |   await setPaused(false);\n  21 |   const rows = await viewAsReviewer(page, 20);\n    at /app/tests/04-queue.spec.ts:18:64"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:27.519Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-1-paused-10-4ccd4-nt-before-3rd-normal-G4-V9-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-1-paused-10-4ccd4-nt-before-3rd-normal-G4-V9-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-3a6987d9ac26d54113d6",
+          "file": "04-queue.spec.ts",
+          "line": 14,
+          "column": 5
+        },
+        {
+          "title": "TC-G4-2 4 urgent in a row while normal waits -> next must be normal (G4)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "status": "failed",
+                  "duration": 97153,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate\n    at waitRowsFinal (/app/lib/sg.ts:178:3)\n    at /app/tests/04-queue.spec.ts:43:16",
+                    "location": {
+                      "file": "/app/lib/sg.ts",
+                      "column": 3,
+                      "line": 178
+                    },
+                    "snippet": "   at ../lib/sg.ts:178\n\n  176 | /** Wait on /results until `n` rows exist and all are final. */\n  177 | export async function waitRowsFinal(page: Page, n: number, timeout = 90_000): Promise<Row[]> {\n> 178 |   await expect\n      |   ^\n  179 |     .poll(async () => { const r = await rowsUi(page); return r.length >= n && r.every((x) => isFinal(x.status)); }, { timeout, intervals: [300, 500, 1000] })\n  180 |     .toBe(true);\n  181 |   return rowsUi(page);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/lib/sg.ts",
+                        "column": 3,
+                        "line": 178
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate\n\n   at ../lib/sg.ts:178\n\n  176 | /** Wait on /results until `n` rows exist and all are final. */\n  177 | export async function waitRowsFinal(page: Page, n: number, timeout = 90_000): Promise<Row[]> {\n> 178 |   await expect\n      |   ^\n  179 |     .poll(async () => { const r = await rowsUi(page); return r.length >= n && r.every((x) => isFinal(x.status)); }, { timeout, intervals: [300, 500, 1000] })\n  180 |     .toBe(true);\n  181 |   return rowsUi(page);\n    at waitRowsFinal (/app/lib/sg.ts:178:3)\n    at /app/tests/04-queue.spec.ts:43:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:26:28.776Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-2-4-urgent--bbc83-s---next-must-be-normal-G4-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-2-4-urgent--bbc83-s---next-must-be-normal-G4-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/lib/sg.ts",
+                    "column": 3,
+                    "line": 178
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-680cac983496d058b0bc",
+          "file": "04-queue.spec.ts",
+          "line": 36,
+          "column": 5
+        },
+        {
+          "title": "TC-G4-3 3 urgent in a row with normal waiting -> next may be urgent (G4)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "status": "passed",
+                  "duration": 1023,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:28:06.768Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-3-3-urgent--7d7b5-ng---next-may-be-urgent-G4-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-4639d7060d86811b52e9",
+          "file": "04-queue.spec.ts",
+          "line": 49,
+          "column": 5
+        },
+        {
+          "title": "TC-G4-4 no normal waiting: urgent items may follow each other without limit (G4)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "status": "failed",
+                  "duration": 95452,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate\n    at waitRowsFinal (/app/lib/sg.ts:178:3)\n    at /app/tests/04-queue.spec.ts:67:16",
+                    "location": {
+                      "file": "/app/lib/sg.ts",
+                      "column": 3,
+                      "line": 178
+                    },
+                    "snippet": "   at ../lib/sg.ts:178\n\n  176 | /** Wait on /results until `n` rows exist and all are final. */\n  177 | export async function waitRowsFinal(page: Page, n: number, timeout = 90_000): Promise<Row[]> {\n> 178 |   await expect\n      |   ^\n  179 |     .poll(async () => { const r = await rowsUi(page); return r.length >= n && r.every((x) => isFinal(x.status)); }, { timeout, intervals: [300, 500, 1000] })\n  180 |     .toBe(true);\n  181 |   return rowsUi(page);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/lib/sg.ts",
+                        "column": 3,
+                        "line": 178
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 90000ms exceeded while waiting on the predicate\n\n   at ../lib/sg.ts:178\n\n  176 | /** Wait on /results until `n` rows exist and all are final. */\n  177 | export async function waitRowsFinal(page: Page, n: number, timeout = 90_000): Promise<Row[]> {\n> 178 |   await expect\n      |   ^\n  179 |     .poll(async () => { const r = await rowsUi(page); return r.length >= n && r.every((x) => isFinal(x.status)); }, { timeout, intervals: [300, 500, 1000] })\n  180 |     .toBe(true);\n  181 |   return rowsUi(page);\n    at waitRowsFinal (/app/lib/sg.ts:178:3)\n    at /app/tests/04-queue.spec.ts:67:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:28:07.878Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-4-no-normal-986ac-ach-other-without-limit-G4-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-4-no-normal-986ac-ach-other-without-limit-G4-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/lib/sg.ts",
+                    "column": 3,
+                    "line": 178
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-03959f69922420cb184b",
+          "file": "04-queue.spec.ts",
+          "line": 61,
+          "column": 5
+        },
+        {
+          "title": "TC-G4-5 same group is picked in received order (G4)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "status": "passed",
+                  "duration": 3215,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:29:44.129Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-5-same-group-is-picked-in-received-order-G4-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-635fbb8c03ec978f0c83",
+          "file": "04-queue.spec.ts",
+          "line": 72,
+          "column": 5
+        },
+        {
+          "title": "TC-G4-6 seq starts at 1, +1 each, no gaps or duplicates; reset restarts at 1 (FR-07, FR-17)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "status": "passed",
+                  "duration": 3078,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:29:47.435Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G4-6-seq-start-03472--restarts-at-1-FR-07-FR-17-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-efa564f25f06361f21f6",
+          "file": "04-queue.spec.ts",
+          "line": 86,
+          "column": 5
+        },
+        {
+          "title": "TC-G5-1 fail2: two failures then success -> normal result, attempts=3 (G5, V10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "status": "passed",
+                  "duration": 2623,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:29:50.525Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G5-1-fail2-two-ac321-l-result-attempts-3-G5-V10-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-141deccc3a2f91611f88",
+          "file": "04-queue.spec.ts",
+          "line": 98,
+          "column": 5
+        },
+        {
+          "title": "TC-G5-2 poison: 3 failures -> ERROR, attempts stays 3, no 4th try (G5, V10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "status": "passed",
+                  "duration": 7044,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:29:53.157Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G5-2-poison-3--e38f4--stays-3-no-4th-try-G5-V10-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-a321293c1f6d97a24214",
+          "file": "04-queue.spec.ts",
+          "line": 106,
+          "column": 5
+        },
+        {
+          "title": "TC-G5-3 a poison item does not drag the rest of its batch down (G5, V10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "status": "passed",
+                  "duration": 2748,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:00.211Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G5-3-a-poison--3d1cf-t-of-its-batch-down-G5-V10-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-c36cfb02faac68988012",
+          "file": "04-queue.spec.ts",
+          "line": 118,
+          "column": 5
+        },
+        {
+          "title": "TC-G5-4 an ERROR item can be submitted again as a new item (FR-20)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "status": "passed",
+                  "duration": 4882,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:02.969Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G5-4-an-ERROR--3af55--again-as-a-new-item-FR-20-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-4916c63b9e9cfa03468e",
+          "file": "04-queue.spec.ts",
+          "line": 128,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-1 P+n = 199 is accepted (G6, FR-05)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "status": "passed",
+                  "duration": 1332,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:07.860Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-1-P-n-199-is-accepted-G6-FR-05-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-6abace101a23556373d9",
+          "file": "04-queue.spec.ts",
+          "line": 156,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-2 P+n = 200 is accepted (G6)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "status": "failed",
+                  "duration": 1528,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m\n    at /app/tests/04-queue.spec.ts:167:54",
+                    "matcherResult": {
+                      "actual": "error",
+                      "expected": "ok",
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 54,
+                      "line": 167
+                    },
+                    "snippet": "  165 |   await g6(170);\n  166 |   await loginOk(page, 'staff1');\n> 167 |   expect(await submitUi(page, names(`${P5}_x`, 30))).toBe('ok');\n      |                                                      ^\n  168 |   const adm = await Api.as('admin1');\n  169 |   expect((await adm.get('/api/telemetry')).json.pending).toBe(200);\n  170 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 54,
+                        "line": 167
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ok\"\u001b[39m\nReceived: \u001b[31m\"error\"\u001b[39m\n\n  165 |   await g6(170);\n  166 |   await loginOk(page, 'staff1');\n> 167 |   expect(await submitUi(page, names(`${P5}_x`, 30))).toBe('ok');\n      |                                                      ^\n  168 |   const adm = await Api.as('admin1');\n  169 |   expect((await adm.get('/api/telemetry')).json.pending).toBe(200);\n  170 | });\n    at /app/tests/04-queue.spec.ts:167:54"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:09.200Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-2-P-n-200-is-accepted-G6-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-2-P-n-200-is-accepted-G6-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 54,
+                    "line": 167
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-6e3a5abe5e255c08d17b",
+          "file": "04-queue.spec.ts",
+          "line": 164,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-3 P+n = 201 -> 429 with Retry-After: 60, nothing stored (G6)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "status": "failed",
+                  "duration": 901,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at g6 (/app/tests/04-queue.spec.ts:149:64)\n    at /app/tests/04-queue.spec.ts:173:18",
+                    "matcherResult": {
+                      "actual": 429,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 149
+                    },
+                    "snippet": "  147 |     const n = Math.min(30, left);\n  148 |     const who = i++ % 2 ? s2 : s1;\n> 149 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  150 |     left -= n;\n  151 |   }\n  152 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 149
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  147 |     const n = Math.min(30, left);\n  148 |     const who = i++ % 2 ? s2 : s1;\n> 149 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  150 |     left -= n;\n  151 |   }\n  152 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n    at g6 (/app/tests/04-queue.spec.ts:149:64)\n    at /app/tests/04-queue.spec.ts:173:18"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:11.520Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-3-P-n-201---0fdf7-After-60-nothing-stored-G6-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-3-P-n-201---0fdf7-After-60-nothing-stored-G6-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 149
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-6e888e3bfbbbe50d948b",
+          "file": "04-queue.spec.ts",
+          "line": 172,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-4 P=180, n=30 (210) -> 429 Retry-After: 120 (G6)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "status": "passed",
+                  "duration": 1643,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:13.282Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-4-P-180-n-30-210---429-Retry-After-120-G6-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-999534e4b20094431b74",
+          "file": "04-queue.spec.ts",
+          "line": 185,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-5 urgent batch is accepted even at P=200 (G6, G3)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "status": "failed",
+                  "duration": 827,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at g6 (/app/tests/04-queue.spec.ts:149:64)\n    at /app/tests/04-queue.spec.ts:196:3",
+                    "matcherResult": {
+                      "actual": 429,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 149
+                    },
+                    "snippet": "  147 |     const n = Math.min(30, left);\n  148 |     const who = i++ % 2 ? s2 : s1;\n> 149 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  150 |     left -= n;\n  151 |   }\n  152 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 149
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  147 |     const n = Math.min(30, left);\n  148 |     const who = i++ % 2 ? s2 : s1;\n> 149 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  150 |     left -= n;\n  151 |   }\n  152 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n    at g6 (/app/tests/04-queue.spec.ts:149:64)\n    at /app/tests/04-queue.spec.ts:196:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:15.023Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-5-urgent-ba-56464-cepted-even-at-P-200-G6-G3-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-5-urgent-ba-56464-cepted-even-at-P-200-G6-G3-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 149
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-152daf2fef41a3cb4a13",
+          "file": "04-queue.spec.ts",
+          "line": 195,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-6 pending urgent items are not counted in P: normal 1 at P=200 is still 429 (G6)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "status": "failed",
+                  "duration": 907,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at g6 (/app/tests/04-queue.spec.ts:149:64)\n    at /app/tests/04-queue.spec.ts:202:18",
+                    "matcherResult": {
+                      "actual": 429,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 149
+                    },
+                    "snippet": "  147 |     const n = Math.min(30, left);\n  148 |     const who = i++ % 2 ? s2 : s1;\n> 149 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  150 |     left -= n;\n  151 |   }\n  152 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 149
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  147 |     const n = Math.min(30, left);\n  148 |     const who = i++ % 2 ? s2 : s1;\n> 149 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  150 |     left -= n;\n  151 |   }\n  152 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n    at g6 (/app/tests/04-queue.spec.ts:149:64)\n    at /app/tests/04-queue.spec.ts:202:18"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:16.662Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-6-pending-u-1afd3-1-at-P-200-is-still-429-G6-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-6-pending-u-1afd3-1-at-P-200-is-still-429-G6-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 149
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-3b7883ae2b8469b53f32",
+          "file": "04-queue.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-7 Retry-After formula: P+n=208 -> 60, 209 -> 120 (G6)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "status": "failed",
+                  "duration": 997,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at g6 (/app/tests/04-queue.spec.ts:149:64)\n    at /app/tests/04-queue.spec.ts:214:18",
+                    "matcherResult": {
+                      "actual": 429,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 149
+                    },
+                    "snippet": "  147 |     const n = Math.min(30, left);\n  148 |     const who = i++ % 2 ? s2 : s1;\n> 149 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  150 |     left -= n;\n  151 |   }\n  152 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 149
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  147 |     const n = Math.min(30, left);\n  148 |     const who = i++ % 2 ? s2 : s1;\n> 149 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  150 |     left -= n;\n  151 |   }\n  152 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n    at g6 (/app/tests/04-queue.spec.ts:149:64)\n    at /app/tests/04-queue.spec.ts:214:18"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:18.403Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-7-Retry-Aft-235d0--P-n-208---60-209---120-G6-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-7-Retry-Aft-235d0--P-n-208---60-209---120-G6-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 149
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-9b306aa4cbc6677aac7f",
+          "file": "04-queue.spec.ts",
+          "line": 213,
+          "column": 5
+        },
+        {
+          "title": "TC-G6-8 after the queue drains, normal batches are accepted again (G6, FR-05)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "status": "failed",
+                  "duration": 881,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at g6 (/app/tests/04-queue.spec.ts:149:64)\n    at /app/tests/04-queue.spec.ts:225:18",
+                    "matcherResult": {
+                      "actual": 429,
+                      "expected": 201,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/app/tests/04-queue.spec.ts",
+                      "column": 64,
+                      "line": 149
+                    },
+                    "snippet": "  147 |     const n = Math.min(30, left);\n  148 |     const who = i++ % 2 ? s2 : s1;\n> 149 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  150 |     left -= n;\n  151 |   }\n  152 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/app/tests/04-queue.spec.ts",
+                        "column": 64,
+                        "line": 149
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  147 |     const n = Math.min(30, left);\n  148 |     const who = i++ % 2 ? s2 : s1;\n> 149 |     expect((await who.submit(names(`${P5}_f${i}`, n))).status).toBe(201);\n      |                                                                ^\n  150 |     left -= n;\n  151 |   }\n  152 |   if (urgentPrefill) expect((await s1.submit(names(`${P5}_fu`, urgentPrefill), true)).status).toBe(201);\n    at g6 (/app/tests/04-queue.spec.ts:149:64)\n    at /app/tests/04-queue.spec.ts:225:18"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:20.227Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-8-after-the-65f5d-re-accepted-again-G6-FR-05-/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-G6-8-after-the-65f5d-re-accepted-again-G6-FR-05-/video.webm"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/app/tests/04-queue.spec.ts",
+                    "column": 64,
+                    "line": 149
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "536138208e9067af218b-71fb89c5db6d825b749d",
+          "file": "04-queue.spec.ts",
+          "line": 224,
+          "column": 5
+        },
+        {
+          "title": "TC-TEL-1 telemetry-pending counts only normal QUEUED+PROCESSING items; admin only (FR-15)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 2898,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:22.058Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-TEL-1-telemetr-5d04a-ING-items-admin-only-FR-15-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-9388de1938d530ba5ffa",
+          "file": "04-queue.spec.ts",
+          "line": 235,
+          "column": 5
+        },
+        {
+          "title": "TC-RES-1 /results lists >= 300 rows on one page, newest on top (FR-11)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 12136,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:25.062Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-RES-1-results--75fce-e-page-newest-on-top-FR-11-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-041191bdfc229ab7c861",
+          "file": "04-queue.spec.ts",
+          "line": 247,
+          "column": 5
+        },
+        {
+          "title": "TC-RES-2 a later batch appears above an earlier one (FR-11)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1800,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:37.213Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/04-queue-TC-RES-2-a-later--2a7e8-above-an-earlier-one-FR-11-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "536138208e9067af218b-490fe5b63e4c50065868",
+          "file": "04-queue.spec.ts",
+          "line": 263,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "05-override.spec.ts",
+      "file": "05-override.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G8-1 reason of 9 characters is rejected, status unchanged (G8, FR-12, V12)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1729,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:39.043Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/05-override-TC-G8-1-reason-2764f-tus-unchanged-G8-FR-12-V12-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1264fbbe67c7f43e4012-216a51a77983e4324341",
+          "file": "05-override.spec.ts",
+          "line": 29,
+          "column": 5
+        },
+        {
+          "title": "TC-G8-2 reason of exactly 10 characters is accepted; original status kept (G8, FR-12)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1800,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:40.781Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/05-override-TC-G8-2-reason-d2a7b-ginal-status-kept-G8-FR-12-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1264fbbe67c7f43e4012-657ae82d8d7d8d595b54",
+          "file": "05-override.spec.ts",
+          "line": 37,
+          "column": 5
+        },
+        {
+          "title": "TC-G8-3 reason of 11 characters is accepted (G8)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1821,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:42.592Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/05-override-TC-G8-3-reason-of-11-characters-is-accepted-G8-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1264fbbe67c7f43e4012-2d6dc553499acf60d090",
+          "file": "05-override.spec.ts",
+          "line": 45,
+          "column": 5
+        },
+        {
+          "title": "TC-G8-4 Thai reason of 9 code points is rejected (G8 Unicode count)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1769,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:44.426Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/05-override-TC-G8-4-Thai-r-0a1d7--rejected-G8-Unicode-count-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1264fbbe67c7f43e4012-a18e55532f6e9dc17a3d",
+          "file": "05-override.spec.ts",
+          "line": 51,
+          "column": 5
+        },
+        {
+          "title": "TC-G8-5 Thai reason of 10 code points is accepted (G8 Unicode count)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:46.206Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/05-override-TC-G8-5-Thai-r-3be35--accepted-G8-Unicode-count-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1264fbbe67c7f43e4012-434c285da9a8aaf55f82",
+          "file": "05-override.spec.ts",
+          "line": 58,
+          "column": 5
+        },
+        {
+          "title": "TC-G8-6 8 characters padded with spaces is rejected: trim before counting (G8)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:47.881Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/05-override-TC-G8-6-8-char-7b00a-ed-trim-before-counting-G8-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1264fbbe67c7f43e4012-5177fd08866183dead29",
+          "file": "05-override.spec.ts",
+          "line": 64,
+          "column": 5
+        },
+        {
+          "title": "TC-G8-7 two overrides: original_status is still the first model result (G8, FR-12)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:49.559Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/05-override-TC-G8-7-two-ov-95f81-irst-model-result-G8-FR-12-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1264fbbe67c7f43e4012-3655b98058f5cc9346d7",
+          "file": "05-override.spec.ts",
+          "line": 71,
+          "column": 5
+        },
+        {
+          "title": "TC-G8-8 only reviewer may override: staff1, admin1, anonymous get 403/401 and nothing changes (G8, G12, V12)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:51.510Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/05-override-TC-G8-8-only-r-18795-nothing-changes-G8-G12-V12-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1264fbbe67c7f43e4012-d2d2cee005111b1fe33d",
+          "file": "05-override.spec.ts",
+          "line": 81,
+          "column": 5
+        },
+        {
+          "title": "TC-G8-9 override-open is shown on finished items to reviewer, never to staff (G8, G12)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 2088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:53.268Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/05-override-TC-G8-9-overri-f0797-ewer-never-to-staff-G8-G12-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1264fbbe67c7f43e4012-0411db3685c94103e033",
+          "file": "05-override.spec.ts",
+          "line": 97,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "06-report.spec.ts",
+      "file": "06-report.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G9-1 rate = OK/(OK+WARN+ALERT), INVALID/ERROR in total only: 7 OK 1 WARN 1 ALERT 1 INVALID 1 ERROR -> 77.8 (G9, FR-13)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1595,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:55.390Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G9-1-rate-OK--2664a-ID-1-ERROR---77-8-G9-FR-13-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-55dbbb91d2a2945961eb",
+          "file": "06-report.spec.ts",
+          "line": 35,
+          "column": 5
+        },
+        {
+          "title": "TC-G9-2 only INVALID and ERROR -> ok_rate NA, total 7, not red (G9, G11)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1524,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:56.997Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G9-2-only-INV-c4bdc--NA-total-7-not-red-G9-G11-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-57bd807c2a4cdc2734da",
+          "file": "06-report.spec.ts",
+          "line": 42,
+          "column": 5
+        },
+        {
+          "title": "TC-G9-3 INVALID and ERROR are not counted: 8 OK 5 INVALID 2 ERROR -> 100.0 (G9)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1718,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:30:58.530Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G9-3-INVALID--ce566-INVALID-2-ERROR---100-0-G9-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-b519bd4825946c72624c",
+          "file": "06-report.spec.ts",
+          "line": 49,
+          "column": 5
+        },
+        {
+          "title": "TC-G9-4 report follows overrides: 5 OK 5 ALERT = 50.0 red -> override 4 ALERT to OK -> 90.0 (G9, V13)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 3332,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:00.258Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G9-4-report-f-807d8--ALERT-to-OK---90-0-G9-V13-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-6f691acec962b9794bb5",
+          "file": "06-report.spec.ts",
+          "line": 56,
+          "column": 5
+        },
+        {
+          "title": "TC-G9-5 day boundary in Asia/Bangkok: 23:59:59+07 and 00:00:00+07 fall on different days (G9)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1196,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:03.600Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G9-5-day-boun-8f177--fall-on-different-days-G9-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-6dd6dd85f4e1823457d3",
+          "file": "06-report.spec.ts",
+          "line": 67,
+          "column": 5
+        },
+        {
+          "title": "TC-G9-6 rounding: 1 OK of 3 -> 33.3 (G9)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 971,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:04.805Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G9-6-rounding-1-OK-of-3---33-3-G9-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-6147919a7d93de81e22c",
+          "file": "06-report.spec.ts",
+          "line": 83,
+          "column": 5
+        },
+        {
+          "title": "TC-G9-7 half-up rounding: 1 OK of 16 = 6.25 -> 6.3 (G9)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1487,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:05.786Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G9-7-half-up-rounding-1-OK-of-16-6-25---6-3-G9-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-505d0a50062165181dc0",
+          "file": "06-report.spec.ts",
+          "line": 90,
+          "column": 5
+        },
+        {
+          "title": "TC-G9-8 report-date defaults to today in Asia/Bangkok (FR-13)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:07.281Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G9-8-report-d-3f345-oday-in-Asia-Bangkok-FR-13-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-91f42745fac827e39c1c",
+          "file": "06-report.spec.ts",
+          "line": 97,
+          "column": 5
+        },
+        {
+          "title": "TC-G9-9 one report-row per unit (U1 and U2), each with its own counts (FR-13)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1039,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:08.043Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G9-9-one-repo-15332--with-its-own-counts-FR-13-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-1c44427190375f9f7462",
+          "file": "06-report.spec.ts",
+          "line": 104,
+          "column": 5
+        },
+        {
+          "title": "TC-G10-1 rate 89.0 (89 OK + 11 ALERT) is red (G10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 4662,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:09.093Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G10-1-rate-89-0-89-OK-11-ALERT-is-red-G10-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-31c5e97f12f41ae22339",
+          "file": "06-report.spec.ts",
+          "line": 113,
+          "column": 5
+        },
+        {
+          "title": "TC-G10-2 rate exactly 90.0 (9 OK + 1 ALERT) is NOT red (G10, V13)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1097,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:13.767Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G10-2-rate-ex-e2b28-1-ALERT-is-NOT-red-G10-V13-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-e349818be3fd4c995c34",
+          "file": "06-report.spec.ts",
+          "line": 120,
+          "column": 5
+        },
+        {
+          "title": "TC-G10-3 rate above the line 90.9 (10 OK + 1 WARN) is not red (G10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1082,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:14.876Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G10-3-rate-ab-32ec3-0-OK-1-WARN-is-not-red-G10-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-30654f8e965630ce33da",
+          "file": "06-report.spec.ts",
+          "line": 127,
+          "column": 5
+        },
+        {
+          "title": "TC-G10-4 rate just below the line 88.9 (8 OK + 1 ALERT) is red (G10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1204,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:15.967Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G10-4-rate-ju-4d434--9-8-OK-1-ALERT-is-red-G10-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-4a103dbb5dfc70db393e",
+          "file": "06-report.spec.ts",
+          "line": 134,
+          "column": 5
+        },
+        {
+          "title": "TC-G11-1 CSV export has the exact header columns (G11, FR-14)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 984,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:17.178Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G11-1-CSV-exp-df560-t-header-columns-G11-FR-14-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-c2da65afbd14e15d4180",
+          "file": "06-report.spec.ts",
+          "line": 147,
+          "column": 5
+        },
+        {
+          "title": "TC-G11-2 CSV numbers equal the report-row numbers, NA when no denominator (G11, V13)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1858,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:18.171Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G11-2-CSV-num-3c99c-hen-no-denominator-G11-V13-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-2bcfc0b49f0b8cb20fc9",
+          "file": "06-report.spec.ts",
+          "line": 156,
+          "column": 5
+        },
+        {
+          "title": "TC-G11-3 CSV endpoint is reviewer-only (G11, G12)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 3284,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:20.039Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/06-report-TC-G11-3-CSV-endpoint-is-reviewer-only-G11-G12-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "31e1077256e4dd4ba389-5ef93fdd195af177b096",
+          "file": "06-report.spec.ts",
+          "line": 174,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "07-rbac-failover.spec.ts",
+      "file": "07-rbac-failover.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G12-1 staff2 does not see U1 items in /results (G12, NFR-12, V14)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1635,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:23.347Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/07-rbac-failover-TC-G12-1--7a5a5--in-results-G12-NFR-12-V14-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9d7d724badfb8a8fbe4-92b97b2851d0c549fda7",
+          "file": "07-rbac-failover.spec.ts",
+          "line": 21,
+          "column": 5
+        },
+        {
+          "title": "TC-G12-2 staff1 sees only U1 through the API as well (G12, NFR-12)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 3710,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:24.992Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/07-rbac-failover-TC-G12-2--1ea70-the-API-as-well-G12-NFR-12-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9d7d724badfb8a8fbe4-4cce3a990d826d1cba68",
+          "file": "07-rbac-failover.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "TC-G12-3 admin1 cannot use /submit /results /report and cannot submit (G12, V14)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1084,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:28.714Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/07-rbac-failover-TC-G12-3--f26f5--and-cannot-submit-G12-V14-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9d7d724badfb8a8fbe4-05ca70545f7f85af703f",
+          "file": "07-rbac-failover.spec.ts",
+          "line": 38,
+          "column": 5
+        },
+        {
+          "title": "TC-G12-4 staff1 cannot open /telemetry or /report (G12, V14)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 996,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:29.807Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/07-rbac-failover-TC-G12-4--35049-elemetry-or-report-G12-V14-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9d7d724badfb8a8fbe4-63ec1f3e6be6a83938a5",
+          "file": "07-rbac-failover.spec.ts",
+          "line": 47,
+          "column": 5
+        },
+        {
+          "title": "TC-G12-5 reviewer1 sees U1 and U2 rows with override-open (G12)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1218,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:30.814Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/07-rbac-failover-TC-G12-5--697ef-ows-with-override-open-G12-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9d7d724badfb8a8fbe4-192a4a68687112193b69",
+          "file": "07-rbac-failover.spec.ts",
+          "line": 55,
+          "column": 5
+        },
+        {
+          "title": "TC-G12-6 reviewer1 cannot submit work (G12, FR-03)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 804,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:32.042Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/07-rbac-failover-TC-G12-6--7c14a-nnot-submit-work-G12-FR-03-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9d7d724badfb8a8fbe4-b2d311f71b0ed914f9f4",
+          "file": "07-rbac-failover.spec.ts",
+          "line": 64,
+          "column": 5
+        },
+        {
+          "title": "TC-G12-7 anonymous visitors are sent to /login and get 401 from the API (G12, FR-02)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 642,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:32.854Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/07-rbac-failover-TC-G12-7--b391a-401-from-the-API-G12-FR-02-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9d7d724badfb8a8fbe4-eadf4928494c22681245",
+          "file": "07-rbac-failover.spec.ts",
+          "line": 71,
+          "column": 5
+        },
+        {
+          "title": "TC-G12-8 admin1 sees /telemetry (FR-15, G12)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 815,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:33.505Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/07-rbac-failover-TC-G12-8-admin1-sees-telemetry-FR-15-G12-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9d7d724badfb8a8fbe4-94e5e3be8753192be36f",
+          "file": "07-rbac-failover.spec.ts",
+          "line": 78,
+          "column": 5
+        },
+        {
+          "title": "TC-FO-1 30 items use both upstreams: 2 upstream-rows with count>0, 2 addresses in nginx log (V15, FR-08, FR-15)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 2332,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:34.328Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/07-rbac-failover-TC-FO-1-3-dfc53--nginx-log-V15-FR-08-FR-15-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9d7d724badfb8a8fbe4-04cf7e45ea6f84d76e97",
+          "file": "07-rbac-failover.spec.ts",
+          "line": 86,
+          "column": 5
+        },
+        {
+          "title": "TC-NFR8-1 every request_id shown in results appears exactly once in nginx_access.log (NFR-08, FR-08)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "passed",
+                  "duration": 1972,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T09:31:36.667Z",
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/app/out/artifacts-main/07-rbac-failover-TC-NFR8-1-79df4-nx-access-log-NFR-08-FR-08-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9d7d724badfb8a8fbe4-7250c85d9cb74d4ee7c5",
+          "file": "07-rbac-failover.spec.ts",
+          "line": 107,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T09:24:26.962Z",
+    "duration": 431964.737,
+    "expected": 95,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 0
+  }
+}

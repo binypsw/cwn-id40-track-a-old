@@ -1,0 +1,2 @@
+# raw results from the GPU run must keep their bytes (sha256 in heartbeat): no EOL conversion
+hw/results/** -text

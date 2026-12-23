@@ -1,0 +1,251 @@
+=== PHASE load 2026-12-23T02:41:09Z
+nginx: the configuration file /root/run/nginx.live.conf syntax is ok
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+nginx: configuration file /root/run/nginx.live.conf test is successful
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+mode=c1 up: NGINX :8080 -> 127.0.0.1 ports 8101
+c1 n=1 {'requests': 2217, 'error_rate_pct': 0.0, 'throughput_rps': 36.95, 'p95_ms': 29.0} pass=True
+c1 n=2 {'requests': 3299, 'error_rate_pct': 0.0, 'throughput_rps': 54.983, 'p95_ms': 38.0} pass=True
+c1 n=4 {'requests': 3289, 'error_rate_pct': 0.0, 'throughput_rps': 54.817, 'p95_ms': 77.0} pass=True
+c1 n=8 {'requests': 3282, 'error_rate_pct': 0.0, 'throughput_rps': 54.7, 'p95_ms': 152.0} pass=True
+c1 n=16 {'requests': 3341, 'error_rate_pct': 0.0, 'throughput_rps': 55.683, 'p95_ms': 300.0} pass=True
+c1 n=32 {'requests': 3333, 'error_rate_pct': 0.0, 'throughput_rps': 55.55, 'p95_ms': 594.0} pass=False
+c1 n=48 {'requests': 3357, 'error_rate_pct': 0.0, 'throughput_rps': 55.95, 'p95_ms': 872.0} pass=False
+{
+  "capacity": 16,
+  "levels": [
+    {
+      "n": 1,
+      "run": 1,
+      "requests": 2217,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 36.95,
+      "p95_ms": 29.0,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "run": 1,
+      "requests": 3299,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 54.983,
+      "p95_ms": 38.0,
+      "pass": true
+    },
+    {
+      "n": 4,
+      "run": 1,
+      "requests": 3289,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 54.817,
+      "p95_ms": 77.0,
+      "pass": true
+    },
+    {
+      "n": 8,
+      "run": 1,
+      "requests": 3282,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 54.7,
+      "p95_ms": 152.0,
+      "pass": true
+    },
+    {
+      "n": 16,
+      "run": 1,
+      "requests": 3341,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 55.683,
+      "p95_ms": 300.0,
+      "pass": true
+    },
+    {
+      "n": 32,
+      "run": 1,
+      "requests": 3333,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 55.55,
+      "p95_ms": 594.0,
+      "pass": false
+    },
+    {
+      "n": 48,
+      "run": 1,
+      "requests": 3357,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 55.95,
+      "p95_ms": 872.0,
+      "pass": false
+    }
+  ]
+}
+nginx: the configuration file /root/run/nginx.live.conf syntax is ok
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+nginx: configuration file /root/run/nginx.live.conf test is successful
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+mode=c2 up: NGINX :8080 -> 127.0.0.1 ports 8101
+c2 n=1 {'requests': 1539, 'error_rate_pct': 0.0, 'throughput_rps': 25.65, 'p95_ms': 44.0} pass=True
+c2 n=2 {'requests': 2370, 'error_rate_pct': 0.0, 'throughput_rps': 39.5, 'p95_ms': 55.0} pass=True
+c2 n=4 {'requests': 4545, 'error_rate_pct': 0.0, 'throughput_rps': 75.75, 'p95_ms': 61.0} pass=True
+c2 n=8 {'requests': 5532, 'error_rate_pct': 0.0, 'throughput_rps': 92.2, 'p95_ms': 110.0} pass=True
+c2 n=16 {'requests': 5885, 'error_rate_pct': 0.0, 'throughput_rps': 98.083, 'p95_ms': 202.0} pass=True
+c2 n=32 {'requests': 6787, 'error_rate_pct': 0.0, 'throughput_rps': 113.117, 'p95_ms': 411.0} pass=True
+c2 n=48 {'requests': 5339, 'error_rate_pct': 0.0, 'throughput_rps': 88.983, 'p95_ms': 1647.0} pass=False
+c2 n=64 {'requests': 4013, 'error_rate_pct': 0.0, 'throughput_rps': 66.883, 'p95_ms': 2985.0} pass=False
+{
+  "capacity": 32,
+  "levels": [
+    {
+      "n": 1,
+      "run": 1,
+      "requests": 1539,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 25.65,
+      "p95_ms": 44.0,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "run": 1,
+      "requests": 2370,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 39.5,
+      "p95_ms": 55.0,
+      "pass": true
+    },
+    {
+      "n": 4,
+      "run": 1,
+      "requests": 4545,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 75.75,
+      "p95_ms": 61.0,
+      "pass": true
+    },
+    {
+      "n": 8,
+      "run": 1,
+      "requests": 5532,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 92.2,
+      "p95_ms": 110.0,
+      "pass": true
+    },
+    {
+      "n": 16,
+      "run": 1,
+      "requests": 5885,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 98.083,
+      "p95_ms": 202.0,
+      "pass": true
+    },
+    {
+      "n": 32,
+      "run": 1,
+      "requests": 6787,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 113.117,
+      "p95_ms": 411.0,
+      "pass": true
+    },
+    {
+      "n": 48,
+      "run": 1,
+      "requests": 5339,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 88.983,
+      "p95_ms": 1647.0,
+      "pass": false
+    },
+    {
+      "n": 64,
+      "run": 1,
+      "requests": 4013,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 66.883,
+      "p95_ms": 2985.0,
+      "pass": false
+    }
+  ]
+}
+nginx: the configuration file /root/run/nginx.live.conf syntax is ok
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+nginx: configuration file /root/run/nginx.live.conf test is successful
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+mode=c3 up: NGINX :8080 -> 127.0.0.1 ports 8101 8102 8103 8104 8201 8202 8203 8204
+c3 n=1 {'requests': 924, 'error_rate_pct': 0.0, 'throughput_rps': 15.4, 'p95_ms': 66.0} pass=True
+c3 n=2 {'requests': 1929, 'error_rate_pct': 0.0, 'throughput_rps': 32.15, 'p95_ms': 70.0} pass=True
+c3 n=4 {'requests': 3986, 'error_rate_pct': 0.0, 'throughput_rps': 66.433, 'p95_ms': 71.0} pass=True
+c3 n=8 {'requests': 9234, 'error_rate_pct': 0.0, 'throughput_rps': 153.9, 'p95_ms': 64.0} pass=True
+c3 n=16 {'requests': 16283, 'error_rate_pct': 0.0, 'throughput_rps': 271.383, 'p95_ms': 81.0} pass=True
+c3 n=32 {'requests': 10299, 'error_rate_pct': 0.0, 'throughput_rps': 171.65, 'p95_ms': 642.0} pass=False
+c3 n=48 {'requests': 6985, 'error_rate_pct': 0.0, 'throughput_rps': 116.417, 'p95_ms': 1749.0} pass=False
+{
+  "capacity": 16,
+  "levels": [
+    {
+      "n": 1,
+      "run": 1,
+      "requests": 924,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 15.4,
+      "p95_ms": 66.0,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "run": 1,
+      "requests": 1929,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 32.15,
+      "p95_ms": 70.0,
+      "pass": true
+    },
+    {
+      "n": 4,
+      "run": 1,
+      "requests": 3986,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 66.433,
+      "p95_ms": 71.0,
+      "pass": true
+    },
+    {
+      "n": 8,
+      "run": 1,
+      "requests": 9234,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 153.9,
+      "p95_ms": 64.0,
+      "pass": true
+    },
+    {
+      "n": 16,
+      "run": 1,
+      "requests": 16283,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 271.383,
+      "p95_ms": 81.0,
+      "pass": true
+    },
+    {
+      "n": 32,
+      "run": 1,
+      "requests": 10299,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 171.65,
+      "p95_ms": 642.0,
+      "pass": false
+    },
+    {
+      "n": 48,
+      "run": 1,
+      "requests": 6985,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 116.417,
+      "p95_ms": 1749.0,
+      "pass": false
+    }
+  ]
+}

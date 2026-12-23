@@ -1,0 +1,26 @@
+=== PHASE eval 2026-12-23T03:44:36Z
+nginx: the configuration file /root/run/nginx.live.conf syntax is ok
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+nginx: configuration file /root/run/nginx.live.conf test is successful
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+mode=c3 up: NGINX :8080 -> 127.0.0.1 ports 8101 8102 8103 8104 8201 8202 8203 8204
+wrote 82 lines to /root/hw/results/quality/baseline_predictions.jsonl (0 errors)
+wrote 114 lines to /root/hw/results/train/val_predictions_baseline.jsonl (0 errors)
+{"n": 114, "positives": 37, "tp": 16, "fp": 1, "fn": 21, "tn": 76, "recall_no_hardhat": 0.432, "precision_no_hardhat": 0.941, "f1_no_hardhat": 0.593, "status_agreement": 38.6}
+nginx: the configuration file /root/run/nginx.live.conf syntax is ok
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+nginx: configuration file /root/run/nginx.live.conf test is successful
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+mode=c3 up: NGINX :8080 -> 127.0.0.1 ports 8101 8102 8103 8104 8201 8202 8203 8204
+wrote 82 lines to /root/hw/results/quality/predictions.jsonl (0 errors)
+wrote 114 lines to /root/hw/results/train/val_predictions.jsonl (0 errors)
+{"n": 114, "positives": 37, "tp": 33, "fp": 4, "fn": 4, "tn": 73, "recall_no_hardhat": 0.892, "precision_no_hardhat": 0.892, "f1_no_hardhat": 0.892, "status_agreement": 78.1}
+[K8] predictions baseline_predictions.jsonl: group 0 46/82 = 56.1%
+[K8] predictions baseline_predictions.jsonl: group 1 36/82 = 43.9%
+[K7] predictions baseline_predictions.jsonl: lines=82 missing_in_nginx=0 upstream_mismatch=0 time_off>2.0s=0 without_request_id=0
+[K9] baseline_predictions.jsonl: answer != recomputed-from-raw on 0 lines
+[K8] predictions predictions.jsonl: group 0 46/82 = 56.1%
+[K8] predictions predictions.jsonl: group 1 36/82 = 43.9%
+[K7] predictions predictions.jsonl: lines=82 missing_in_nginx=0 upstream_mismatch=0 time_off>2.0s=0 without_request_id=0
+[K9] predictions.jsonl: answer != recomputed-from-raw on 0 lines
+ALL OK

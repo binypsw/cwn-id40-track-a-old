@@ -1,6 +1,6 @@
 # วิธีรันการตรวจไขว้ (D3) · OpenAI Codex CLI
 
-> สร้างโดยผู้เขียนแผน (Claude Code) หลังการรัน · **คำสั่งต้นฉบับไม่ได้ถูกบันทึกแบบตรงตัวไว้** → ส่วน "คำสั่ง" ด้านล่างเป็นการ **สร้างขึ้นใหม่ (reconstructed)** จากหัวล็อกของการรัน `run_a.txt` ซึ่งเป็นหลักฐานจริง · ไม่มีรหัสลับ/โทเคนอยู่ในไฟล์ใดของโฟลเดอร์นี้
+> สร้างโดยผู้เขียนแผน (Claude Code) หลังการรัน · คำสั่งต้นฉบับ **พบแล้ว** ใน transcript ของ Claude Code (ดูหัวข้อ "คำสั่ง" ด้านล่าง) และสอดคล้องกับหัวล็อกของการรัน `run_a.txt` · ไม่มีรหัสลับ/โทเคนอยู่ในไฟล์ใดของโฟลเดอร์นี้
 
 ## ข้อมูลจากหัวล็อกจริง (`run_a.txt` บรรทัด 1–13) — ยืนยันจากไฟล์
 
@@ -29,12 +29,15 @@
 
 > You are an independent QA reviewer from a different AI vendor than the author. Below are 4 documents: TEST-PLAN (under review), REQUIREMENTS, USER-STORIES, TEST-DATA. Do not use tools. Find: requirements/business rules (G1-G12, R1-R4, FR, NFR) with no or weak test coverage; missing or wrong boundary values; test cases whose expected result contradicts the requirements; ambiguous steps; flaky-prone designs. Output Markdown: table of findings (ID, severity high/medium/low, TC or requirement affected, problem, suggested fix), then a short summary. Be concrete and concise.
 
-## คำสั่ง (reconstructed — รูปแบบ ไม่ใช่ข้อความที่พิมพ์จริง)
+## คำสั่ง (พบข้อความจริงใน transcript ของ Claude Code · `ff896715-….jsonl` · tool call Bash เวลา 2026-12-22T10:09:28Z = 17:09 เวลาไทย)
 
 ```bash
-cd _workspace/codex_review
-codex exec --sandbox read-only - < in_a.txt > review_a.md 2> run_a.err   # stdout = คำตอบสุดท้าย · ล็อกเต็มถูกเก็บเป็น run_a.txt
+cd /d/workspace/videcode_exam/CWN_id40/_workspace/codex_review && for t in a b; do (timeout 900 codex exec -s read-only --skip-git-repo-check -o review_$t.md - < in_$t.txt > run_$t.log 2>&1 &); done; sleep 100; wc -c review_a.md review_b.md; head -c 600 review_a.md
 ```
+
+- รันพร้อมกัน 2 ข้อ (`a` = แทร็ก A ไฟล์ในโฟลเดอร์นี้ · `b` = แทร็ก B) · prompt อยู่ใน `in_$t.txt` ผ่าน stdin (`-`) · `-o review_$t.md` เก็บคำตอบสุดท้าย · `run_$t.log` เก็บล็อกเต็ม (ภายหลังเปลี่ยนชื่อเป็น `run_a.txt`)
+- **ความพยายามครั้งแรก** (transcript tool call เวลา 2026-12-22T10:08:02Z) ส่ง prompt เป็น argument และให้ Codex อ่านไฟล์ใน repo เอง (`cd cwn-id40-track-$t && codex exec -s read-only --skip-git-repo-check -o ../_workspace/codex_review/review_$t.md "<prompt>"`) · ตามที่ผู้ประสานงานสรุปไว้ใน transcript sandbox read-only บน Windows อ่านไฟล์เองไม่ได้ จึงเปลี่ยนมาส่งเนื้อไฟล์ผ่าน stdin ในรอบข้างบน · ผลของความพยายามครั้งแรกไม่ได้ถูกเก็บเป็นหลักฐานในโฟลเดอร์นี้ และไม่ได้ใช้
+- ตัวไฟล์ `in_a.txt` สร้างด้วยสคริปต์แยก (ไม่ได้เก็บคำสั่งสร้าง) · เนื้อหาตรวจได้จาก `input_snapshot.txt`
 
 ## ไฟล์ในโฟลเดอร์นี้
 

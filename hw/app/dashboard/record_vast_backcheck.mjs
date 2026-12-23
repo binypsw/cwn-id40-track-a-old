@@ -38,6 +38,12 @@ async function show(url, seconds, label) {
   await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
   if ((await page.locator('input[type=password]').count()) > 0) throw new Error(`${label}: login form shown - storage state expired`);
   await verifyPrivacy(page, label);
+  if (label === 'billing') {            // real Billing page: show the Transaction History row (instance id + cost) after a short look at the top
+    await page.waitForTimeout(6000);
+    await page.getByText('Transaction History').first().scrollIntoViewIfNeeded().catch(() => {});
+    await page.evaluate(() => { const h = [...document.querySelectorAll('*')].find((e) => e.children.length === 0 && /^Transaction History$/.test((e.textContent || '').trim())); if (h) h.scrollIntoView({ block: 'start' }); });
+    await page.waitForTimeout(500);
+  }
   const end = Date.now() + seconds * 1000; let y = 0;
   while (Date.now() < end) {            // slow scroll down then up so a long list is visible
     await page.mouse.wheel(0, (Date.now() - (end - seconds * 1000)) < seconds * 500 ? 60 : -60); y++;

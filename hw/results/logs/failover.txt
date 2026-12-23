@@ -1,0 +1,55 @@
+=== PHASE failover 2026-12-23T03:14:53Z
+nginx: the configuration file /root/run/nginx.live.conf syntax is ok
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+nginx: configuration file /root/run/nginx.live.conf test is successful
+nginx: [warn] 4096 worker_connections exceed open file resource limit: 1024
+mode=c3 up: NGINX :8080 -> 127.0.0.1 ports 8101 8102 8103 8104 8201 8202 8203 8204
+killed [8518, 8519, 8520, 8521]
+{
+  "n_users": 8,
+  "errors_0_30": 0,
+  "errors_30_40": 0,
+  "errors_40_90": 0,
+  "pass": true
+}
+c1 n=  1 requests=2217 err=0.00% p95=29 thr=36.950 pass=True
+c1 n=  2 requests=3299 err=0.00% p95=38 thr=54.983 pass=True
+c1 n=  4 requests=3289 err=0.00% p95=77 thr=54.817 pass=True
+c1 n=  8 requests=3282 err=0.00% p95=152 thr=54.700 pass=True
+c1 n= 16 requests=3341 err=0.00% p95=300 thr=55.683 pass=True
+c1 n= 32 requests=3333 err=0.00% p95=594 thr=55.550 pass=False
+c1 n= 48 requests=3357 err=0.00% p95=872 thr=55.950 pass=False
+c1 capacity recomputed=16 summary=16
+c2 n=  1 requests=1539 err=0.00% p95=44 thr=25.650 pass=True
+c2 n=  2 requests=2370 err=0.00% p95=55 thr=39.500 pass=True
+c2 n=  4 requests=4545 err=0.00% p95=61 thr=75.750 pass=True
+c2 n=  8 requests=5532 err=0.00% p95=110 thr=92.200 pass=True
+c2 n= 16 requests=5885 err=0.00% p95=202 thr=98.083 pass=True
+c2 n= 32 requests=6787 err=0.00% p95=411 thr=113.117 pass=True
+c2 n= 48 requests=5339 err=0.00% p95=1647 thr=88.983 pass=False
+c2 n= 64 requests=4013 err=0.00% p95=2985 thr=66.883 pass=False
+c2 capacity recomputed=32 summary=32
+c3 n=  1 requests=924 err=0.00% p95=66 thr=15.400 pass=True
+c3 n=  2 requests=1929 err=0.00% p95=70 thr=32.150 pass=True
+c3 n=  4 requests=3986 err=0.00% p95=71 thr=66.433 pass=True
+c3 n=  8 requests=9234 err=0.00% p95=64 thr=153.900 pass=True
+c3 n= 16 requests=16283 err=0.00% p95=81 thr=271.383 pass=True
+c3 n= 32 requests=10299 err=0.00% p95=642 thr=171.650 pass=False
+c3 n= 48 requests=6985 err=0.00% p95=1749 thr=116.417 pass=False
+c3 capacity recomputed=16 summary=16
+failover recomputed errors [0, 0, 0] n_users=8 stop-t0=30.09s (summary: [0, 0, 0])
+SUMMARY MATCHES RAW
+[K8] predictions baseline_predictions.jsonl: group 0 47/82 = 57.3%
+[K8] predictions baseline_predictions.jsonl: group 1 35/82 = 42.7%
+[K7] predictions baseline_predictions.jsonl: lines=82 missing_in_nginx=82 upstream_mismatch=0 time_off>2.0s=0 without_request_id=0
+[K9] baseline_predictions.jsonl: answer != recomputed-from-raw on 0 lines
+[K8] predictions predictions.jsonl: group 0 41/82 = 50.0%
+[K8] predictions predictions.jsonl: group 1 41/82 = 50.0%
+[K7] predictions predictions.jsonl: lines=82 missing_in_nginx=82 upstream_mismatch=0 time_off>2.0s=0 without_request_id=0
+[K9] predictions.jsonl: answer != recomputed-from-raw on 0 lines
+[K8] loadgen loadgen_raw.jsonl (config c3 rows): group 0 29067/57930 = 50.2%
+[K8] loadgen loadgen_raw.jsonl (config c3 rows): group 1 28863/57930 = 49.8%
+[K7] loadgen loadgen_raw.jsonl: lines=139283 missing_in_nginx=0 upstream_mismatch=0 time_off>2.0s=0 without_request_id=0
+FAILED:
+  K7 /root/hw/results/quality/baseline_predictions.jsonl: missing=82 upstream_mismatch=0 time_off=0
+  K7 /root/hw/results/quality/predictions.jsonl: missing=82 upstream_mismatch=0 time_off=0

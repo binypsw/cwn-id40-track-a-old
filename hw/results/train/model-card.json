@@ -1,0 +1,18 @@
+{
+  "tag": "hw-40a-jfk4by",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 171,
+  "best_epoch": 12,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "dcb1f3a389d06aa117dcbd20a476df33316ef258bf7e27af5ec4c31336b9d146",
+      "bytes": 19179155
+    },
+    {
+      "name": "baseline.pt",
+      "sha256": "84dad800c234a41e346ce30ed84126c506293a5dda92acc0c277c89755305c60",
+      "bytes": 19206271
+    }
+  ]
+}

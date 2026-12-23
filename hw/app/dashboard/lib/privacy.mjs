@@ -29,7 +29,7 @@ export const PAGE_SCRIPT = `(() => {
     if (BAND > 0 && !document.getElementById('__pii_band')) { const b = document.createElement('div'); b.id = '__pii_band'; document.documentElement.appendChild(b); }
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let n;
-    while ((n = w.nextNode())) {
+    while ((n = w.nextNode())) { try {
       const t = n.nodeValue; if (!t || t.length < 3) continue;
       const el = n.parentElement; if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName)) continue;
       if (LABEL.test(t)) {
@@ -46,7 +46,9 @@ export const PAGE_SCRIPT = `(() => {
         continue;
       }
       if (MONEY.test(t) && !RATE.test(t) && !RATE.test(el.parentElement ? el.parentElement.innerText.slice(0, 80) : '') && topArea(el)) mark(el);
-    }
+      // big standalone amount (e.g. the account balance headline): blur wherever it is; small table amounts (billing evidence) stay readable
+      if (/^\\s*[$€£]\\s?-?\\d[\\d,]*(?:\\.\\d+)?\\s*$/.test(el.textContent || '') && parseFloat(getComputedStyle(el).fontSize) >= 22) mark(el);
+    } catch (e) {} }
     for (const re of [EMAIL, KEY]) for (const e of smallest(re)) mark(e);
     for (const i of document.querySelectorAll('input,textarea')) { if (EMAIL.test(i.value || '') || KEY.test(i.value || '')) mark(i); }
   }
